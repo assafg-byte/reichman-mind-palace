@@ -1,0 +1,26 @@
+{
+  "_comment": "Recurring Mind Palace Symbol Lexicon. Keep base_symbol consistent across all courses and adapt only state/action.",
+  "symbols": [
+    {
+      "concept": "RET proto-oncogene",
+      "base_symbol": "rat",
+      "mnemonic_type": "phonetic",
+      "notes": "RET sounds like rat. Use different states/actions (e.g., glowing rat for gain-of-function, trapped rat for loss-of-function).",
+      "courses": ["example"]
+    },
+    {
+      "concept": "Parathyroid gland / PTH",
+      "base_symbol": "parachute",
+      "mnemonic_type": "phonetic",
+      "notes": "Para- = parachute.",
+      "courses": ["example"]
+    },
+    {
+      "concept": "Platelets",
+      "base_symbol": "ceramic plates",
+      "mnemonic_type": "phonetic",
+      "notes": "Platelets = plates (e.g., stacked plates for thrombocytosis, shattered plates for thrombocytopenia).",
+      "courses": ["example"]
+    }
+  ]
+}

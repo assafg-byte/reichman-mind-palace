@@ -1,0 +1,18 @@
+{
+  "_comment": "Spatial routes and familiar real-world or thematic arenas for Method of Loci.",
+  "routes": [
+    {
+      "id": "example-home-route",
+      "name": "Example Home Walkthrough",
+      "description": "A sample 6-stop spatial route through a familiar apartment.",
+      "stops": [
+        { "order": 1, "location": "Front Door", "notes": "Entry / initiation step" },
+        { "order": 2, "location": "Hallway Coat Rack", "notes": "Early modification or binding" },
+        { "order": 3, "location": "Kitchen Counter", "notes": "Core metabolic or enzymatic reaction" },
+        { "order": 4, "location": "Dining Table", "notes": "Integration / signaling hub" },
+        { "order": 5, "location": "Living Room Sofa", "notes": "Downstream physiological effect" },
+        { "order": 6, "location": "Balcony", "notes": "Clinical pearl / pathology / exit" }
+      ]
+    }
+  ]
+}
