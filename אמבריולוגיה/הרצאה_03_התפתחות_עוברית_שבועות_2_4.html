@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>הרצאה 3: התפתחות עוברית (שבועות 1–4) | ארמון הזיכרון</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273449;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #a855f7;
+      --pearl-bg: rgba(245, 158, 11, 0.12);
+      --pearl-border: #f59e0b;
+      --pin-bg: #ef4444;
+      --pin-active: #22c55e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 24px;
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .course-badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    h1 {
+      margin: 0 0 8px 0;
+      font-size: 1.75rem;
+    }
+    .counting-rule {
+      background: rgba(168, 85, 247, 0.12);
+      border-right: 4px solid var(--accent-2);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: #e2e8f0;
+      margin-top: 10px;
+    }
+    .controls-bar {
+      max-width: 1200px;
+      margin: 18px auto 0;
+      padding: 0 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+    .quiz-toggle {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--pearl-border);
+      padding: 10px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .quiz-toggle.active {
+      background: var(--pearl-border);
+      color: #0f172a;
+    }
+    main {
+      max-width: 1200px;
+      margin: 20px auto 60px;
+      padding: 0 24px;
+    }
+    .part-section {
+      display: none;
+    }
+    .part-section.active {
+      display: block;
+    }
+    .media-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .audio-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    audio {
+      flex: 1;
+      min-width: 260px;
+      height: 40px;
+    }
+    .file-label {
+      display: inline-block;
+      background: var(--surface-2);
+      border: 1px dashed var(--border);
+      color: var(--accent);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .file-label input {
+      display: none;
+    }
+    .palace-stage {
+      position: relative;
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0b1120;
+      border: 1px solid var(--border);
+    }
+    .palace-stage img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .img-placeholder {
+      padding: 48px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+    .pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--pin-bg);
+      color: #fff;
+      border: 2px solid #fff;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.55);
+      transition: transform 0.15s, background 0.15s;
+      z-index: 5;
+    }
+    .pin:hover, .pin.active {
+      transform: translate(-50%, -50%) scale(1.22);
+      background: var(--pin-active);
+      z-index: 10;
+    }
+    .legend-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+    .card.active {
+      border-color: var(--pin-active);
+      box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.35);
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .card-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--pin-bg);
+      color: #fff;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .card.active .card-num {
+      background: var(--pin-active);
+    }
+    .symbol-title {
+      font-weight: 700;
+      font-size: 1.02rem;
+      color: var(--accent);
+    }
+    .fact-body {
+      font-size: 0.94rem;
+      color: #e2e8f0;
+      transition: filter 0.2s;
+    }
+    .pearl {
+      margin-top: 10px;
+      background: var(--pearl-bg);
+      border-right: 3px solid var(--pearl-border);
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      color: #fde68a;
+    }
+    body.quiz-mode .card:not(.revealed) .fact-body {
+      filter: blur(7px);
+      user-select: none;
+    }
+    body.quiz-mode .card:not(.revealed)::after {
+      content: "לחץ לחשיפת ההסבר והפנינה הקלינית";
+      display: block;
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: var(--pearl-border);
+      font-weight: 600;
+    }
+    .en {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-weight: 600;
+      color: #bae6fd;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="course-badge">אמבריולוגיה 2026 | ד״ר עתליה ניר</div>
+      <h1>הרצאה 3: התפתחות עוברית (שבועות 1–4)</h1>
+      <div class="counting-rule">
+        <strong>כלל הספירה למבחנים:</strong> הספירה האמבריולוגית נמשכת 38 שבועות מהביוץ/הפריה, בעוד הספירה הקלינית נמשכת 40 שבועות מהווסת האחרונה (<span class="en">LNMP</span>) — תמיד הפרש של שבועיים. שבוע 1 אמבריולוגי מקביל לשבוע 3 קליני; דופק עוברי מופיע בתחילת שבוע 4 אמבריולוגי (שבוע 6 קליני).
+      </div>
+    </div>
+  </header>
+
+  <div class="controls-bar">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchPart('partA', this)">חלק א׳: שבועות 1–2 (תחנת הרכבת של הרחם)</button>
+      <button class="tab-btn" onclick="switchPart('partB', this)">חלק ב׳: שבועות 3–4 (סדנת האוריגמי התלת-שכבתית)</button>
+    </div>
+    <button class="quiz-toggle" id="quizBtn" onclick="toggleQuiz()">
+      <span>מצב שליפה פעילה (חידון)</span>
+    </button>
+  </div>
+
+  <main>
+    <!-- PART A -->
+    <section id="partA" class="part-section active">
+      <div class="media-card">
+        <div class="audio-row">
+          <audio id="audioA" controls src="embryology_lec3_partA_podcast_v2.wav"></audio>
+          <label class="file-label">
+            טען פודקאסט חלק א׳ (.wav)
+            <input type="file" accept="audio/*" onchange="loadLocalAudio(this, 'audioA')" />
+          </label>
+          <label class="file-label">
+            טען תמונת חלק א׳
+            <input type="file" accept="image/*" onchange="loadLocalImage(this, 'imgA', 'phA')" />
+          </label>
+        </div>
+        <div class="palace-stage" id="stageA">
+          <img id="imgA" src="lec3_partA.jpg" alt="ארמון הזיכרון חלק א׳ - תחנת הרכבת של הרחם" onerror="this.style.display='none'; document.getElementById('phA').style.display='block';" />
+          <div id="phA" class="img-placeholder" style="display:none;">
+            לא נמצאה התמונה <code>lec3_partA.jpg</code> באותה תיקייה — לחץ על <strong>טען תמונת חלק א׳</strong> למעלה כדי לבחור את התמונה מהמחשב.
+          </div>
+        </div>
+      </div>
+      <div class="legend-grid" id="legendA"></div>
+    </section>
+
+    <!-- PART B -->
+    <section id="partB" class="part-section">
+      <div class="media-card">
+        <div class="audio-row">
+          <audio id="audioB" controls src="embryology_lec3_partB_podcast.wav"></audio>
+          <label class="file-label">
+            טען פודקאסט חלק ב׳ (.wav)
+            <input type="file" accept="audio/*" onchange="loadLocalAudio(this, 'audioB')" />
+          </label>
+          <label class="file-label">
+            טען תמונת חלק ב׳
+            <input type="file" accept="image/*" onchange="loadLocalImage(this, 'imgB', 'phB')" />
+          </label>
+        </div>
+        <div class="palace-stage" id="stageB">
+          <img id="imgB" src="lec3_partB.jpg" alt="ארמון הזיכרון חלק ב׳ - סדנת האוריגמי התלת-שכבתית" onerror="this.style.display='none'; document.getElementById('phB').style.display='block';" />
+          <div id="phB" class="img-placeholder" style="display:none;">
+            לא נמצאה התמונה <code>lec3_partB.jpg</code> באותה תיקייה — לחץ על <strong>טען תמונת חלק ב׳</strong> למעלה כדי לבחור את התמונה מהמחשב.
+          </div>
+        </div>
+      </div>
+      <div class="legend-grid" id="legendB"></div>
+    </section>
+  </main>
+
+  <script>
+    const partAData = [
+      {
+        num: 1, x: 15, y: 78,
+        symbol: "אשכול פטל דחוס ובוקע מבועת זכוכית (Morula Berry)",
+        fact: "הזיגוטה מתחלקת למורולה (מעל 12 תאים) שעוברת דחיסה (Compaction) כתנאי מקדים ליצירת מסת התאים הפנימית (ICM). ביום 4 הבלסטוציסט נכנס לרחם, ובין הימים 4–6 בוקע מקליפת הזונה פלוסידה (Hatching).",
+        pearl: "ללא Compaction לא תיווצר מסת תאים פנימית; ללא Hatching לא תתאפשר השרשה."
+      },
+      {
+        num: 2, x: 18, y: 55,
+        symbol: "שורשים סגולים-זהובים פולשים לקיר הדם (Trophoblast Vines)",
+        fact: "ה־ICM הופך לעובר עצמו, והטרופובלסט מתמיין לציטוטרופובלסט (תאים בודדים) ולסינציטיוטרופובלסט (שכבה רב-גרעינית פולשנית) הפורץ כלי דם אימהיים ליצירת לקונות דם והופך את האנדומטריום לדסידואה.",
+        pearl: "העובר עצמו לעולם אינו נוגע ישירות ברקמת האם; השכבות החוץ-עובריות וירידה מקומית בתאי T ברחם מונעות דחייה חיסונית."
+      },
+      {
+        num: 3, x: 18, y: 20,
+        symbol: "מגדלור הפליז, שעון הירח והמשרוקית (hCG Beacon & EPF)",
+        fact: "EPF הוא הפקטור המוקדם ביותר (24–48 שעות מההפריה, לא בשימוש קליני). β-hCG מופרש מהסינציטיוטרופובלסט, מזוהה בדם בתחילת שבוע 2 ובשתן בסוף שבוע 2, ומשמר את הגופיף הצהוב (Corpus Luteum) להפרשת פרוגסטרון ואסטרוגן.",
+        pearl: "באולטרסאונד רואים שק הריון בשבוע 3 אמבריולוגי (5 קליני) ודופק עוברי בתחילת שבוע 4 אמבריולוגי (6 קליני)."
+      },
+      {
+        num: 4, x: 38, y: 58,
+        symbol: "מיטת קומותיים תלויה בחבל בכיפה שקופה (Bilaminar Bunk)",
+        fact: "הדיסק הדו-שכבתי (ימים 8–14): האפיבלסט (כחול) יוצר את השק האמניוטי, וההיפובלסט (צהוב) יוצר את שק החלמון והמזודרם החוץ-עוברי (המתפצל לסומטי וספלנכני ויוצר את השק הכוריוני). העובר תלוי בגבעול החיבור (Connecting Stalk).",
+        pearl: "האפיבלסט וההיפובלסט יוצרים יחד את הדיסק הראשוני, אבל בהמשך רק האפיבלסט יבנה את גוף העובר."
+      },
+      {
+        num: 5, x: 48, y: 69,
+        symbol: "מצפן פליז בקצה המיטה הצהובה (Prechordal Compass)",
+        fact: "הפלטה הפרה-כורדלית מופיעה בהיפובלסט ביום 14, קובעת את אזור הראש ואת הציר הקדמי-אחורי (Cranial-Caudal), ומשמשת כמארגן הראש (Head Organizer) לאותות המוח הקדמי.",
+        pearl: "מיקום הגופיף הקוטבי השני בשלב שני התאים מנבא מראש היכן יתפתח אזור הראש."
+      },
+      {
+        num: 6, x: 49, y: 27,
+        symbol: "מנהרה צרה חסומה בזיפי מטאטא קפואים (Ectopic Cilia)",
+        fact: "הריון חוץ-רחמי (לרוב בחצוצרה) נגרם מחסימה אנטומית (מולדת, ניתוח או דלקת), כשל באיתות הרחמי, או פגיעה בתנועת הריסונים (Cilia).",
+        pearl: "אבחון קליני: כאב, אולטרסאונד ריק ברחם, ורמות β-hCG נמוכות או תקועות בפלטו. לא יכול להתפתח למועד."
+      },
+      {
+        num: 7, x: 72, y: 27,
+        symbol: "בלוני ענבים לבנים ומד לחץ באדום (Hydatidiform Mole)",
+        fact: "שגשוג טרופובלסט ללא עובר עם β-hCG במאות אלפים. מולה מלאה: ביצית ריקה עם DNA אבהי בלבד (100% אבהי), נדירה יותר ועם סיכון מוגבר לממאירות (Choriocarcinoma). מולה חלקית: טריפלואידית (69 כרומוזומים, ביצית תקינה עם שני זרעונים), לרוב שפירה.",
+        pearl: "חובה לעקוב אחר ירידת רמות β-hCG עד לאפס לפני כניסה להריון נוסף."
+      },
+      {
+        num: 8, x: 68, y: 56,
+        symbol: "שלוש מסילות התאומים והאוהלים (Twin Tracks)",
+        fact: "תאומים דיזיגוטיים הם תמיד DC/DA (שני שקים ושתי שליות, תורשה אימהית). מונוזיגוטיים (מקריים): פיצול במורולה (שליש) נותן DC/DA; פיצול בבלסטוציסט מוקדם (הרוב) נותן MC/DA; פיצול מאוחר לאחר האמניון (אחוזים בודדים) נותן MC/MA.",
+        pearl: "תאומי MC/MA בסיכון גבוה להסתבכות חבל טבור, תסמונת מעבר דם (TTTS) בשליה משותפת, ותאומים סיאמיים (למשל Thoracopagus)."
+      },
+      {
+        num: 9, x: 62, y: 83,
+        symbol: "סדק בצורת כרומוזום שבור עם שלט 50% (Chromosomal Crack)",
+        fact: "כ־50% מההריונות מסתיימים בהפלה טבעית מוקדמת כברירה טבעית. מעל 50% מהן נגרמות מהפרעות כרומוזומליות בזיגוטה, והסיבה השנייה היא כשל בהשתרשות (כגון חוסר פרוגסטרון או אסטרוגן).",
+        pearl: "רוב ההפלות המוקדמות הן מנגנון סינון טבעי של עוברים לא תקינים כרומוזומלית."
+      },
+      {
+        num: 10, x: 89, y: 72,
+        symbol: "מחסום הנחושת ושער הביוץ (Contraceptive Shield)",
+        fact: "התקן תוך-רחמי (IUD) וגלולת היום שאחרי (פרוגסטרון במינון גבוה) מונעים השתרשות. גלולות משולבות (אסטרוגן ופרוגסטרון) מדכאות GnRH/FSH/LH ומונעות ביוץ. זריקת פרוגסטרון וטסטוסטרון לגבר כל חודשיים גורמת לאוליגוספרמיה (96% יעילות).",
+        pearl: "תופעת הלוואי הבולטת של הזריקה ההורמונלית לגבר היא דיכאון."
+      }
+    ];
+
+    const partBData = [
+      {
+        num: 1, x: 13, y: 38,
+        symbol: "רוכסן הזהב והמסמרים האטומים (Primitive Streak Zipper)",
+        fact: "גסטרולציה (שבוע 3): האפיבלסט הוא המקור לכל תאי הגוף. הפרימיטיב סטריק קובע את הציר הגבי-בטני ויוצר מזודרם ואנדודרם (שמחליף את ההיפובלסט), ויתר האפיבלסט הופך לאקטודרם.",
+        pearl: "העובר תלת-שכבתי מלבד 3 אזורים דו-שכבתיים ללא מזודרם: הממברנה האורופרינגיאלית, הממברנה הקלואקלית, ולאורך הנוטוכורד."
+      },
+      {
+        num: 2, x: 13, y: 78,
+        symbol: "שק הקטיפה עם שיניים, שיער וסחוס (Teratoma Bag)",
+        fact: "טרטומה נוצרת משאריות הפרימיטיב סטריק (האמור להתנוון בסוף שבוע 4) ומכילה רקמות מכל 3 שכבות הנבט (שיניים, שיער, סחוס), אך לעולם לא טרופובלסט.",
+        pearl: "נפוצה באזור הסקרוקוקסיגיאלי, בשחלה ובאשך. לרוב שפירה (Dermoid cyst), ואילו גידול שק חלמון (Yolk sac tumor) הוא לרוב ממאיר."
+      },
+      {
+        num: 3, x: 32, y: 65,
+        symbol: "מוט התמיכה האדום וכריות הדיסק (Notochord Rod)",
+        fact: "הנוטוכורד נוצר ממזודרם הפרימיטיב סטריק ומשרה את יצירת הלוחית העצבית. הוא מתנוון בתוך גופי החוליות ונשאר תקין רק כ־Nucleus Pulposus בדיסקים הבין-חולייתיים.",
+        pearl: "שאריות נוטוכורד בתוך גופי החוליות גורמות לכורדומה (Chordoma) — גידול ממאיר איטי וחוזר בבסיס הגולגולת או באזור הלומבוסקרלי. לא לבלבל עם טרטומה!"
+      },
+      {
+        num: 4, x: 49, y: 58,
+        symbol: "גליל הנייר הכחול המתקפל (Neural Tube)",
+        fact: "נוירולציה: נוירואקטודרם יוצר לוחית עצבית, תעלה עצבית ונסגר לצינור העצבי (Neural Tube) שיהפוך למערכת העצבים המרכזית (מוח וחוט שדרה). הנוירופור הקדמי והאחורי נסגרים עד סוף שבוע 4.",
+        pearl: "סגירה תקינה של שני הנוירופורים עד סוף שבוע 4 מונעת מומי תעלה עצבית פתוחים."
+      },
+      {
+        num: 5, x: 56, y: 27,
+        symbol: "פרפרים זוהרים נודדים (Neural Crest Butterflies)",
+        fact: "תאי Neural Crest מתנתקים לפני סגירת הצינור בתהליך EMT (מודל לגרורות) ויוצרים: מערכת עצבים היקפית (PNS), עצמות וסחוס ראש-צוואר, ליבת האדרנל, המחיצה האאורטיקופולמונרית בלב ומלנוציטים.",
+        pearl: "מלנוציטים שנלכדים בדרמיס במהלך הנדידה יוצרים כתמים מונגוליים (Mongolian spots)."
+      },
+      {
+        num: 6, x: 44, y: 65,
+        symbol: "קוביות הבנייה האדומות (Somite Blocks)",
+        fact: "מזודרם פאראקסיאלי מתארגן לסומיטים המתחלקים לשלושה: דרמטום (דרמיס של העור), מיוטום (שריר משורטט שלדי — לא שריר חלק!), וסקלרוטום (עצם וסחוס השלד).",
+        pearl: "זכרו למבחן: המיוטום יוצר רק שריר שלדי משורטט, ולא שריר חלק."
+      },
+      {
+        num: 7, x: 68, y: 54,
+        symbol: "צינורות כליה ותאי הזכוכית (Intermediate & Lateral Mesoderm)",
+        fact: "מזודרם ביניים יוצר את מערכת השתן והמין. מזודרם לטרלי מתפצל סביב הצלום התוך-עוברי (חללי הפריקרד, הפלאורה והפריטונאום) ויוצר את מערכת הלב וכלי הדם, שריר חלק ורקמת חיבור.",
+        pearl: "חלוקת העבודה בין תת-שכבות המזודרם היא שאלת בסיס קבועה במבחנים."
+      },
+      {
+        num: 8, x: 71, y: 80,
+        symbol: "מגש בת הים והחלקים המפורקים (Sirenomelia & VACTERL)",
+        fact: "פגמים בהתפתחות המזודרם גורמים לאסוציאציית VACTERL (חוליות, פי טבעת, לב, קנה-ושט, כליות, גפיים) ובמקרה קיצוני של דיספלזיה קאודלית לתסמונת בת הים (Sirenomelia): איחוי רגליים, היעדר גניטליה חיצונית ומומי כליות.",
+        pearl: "שילוב של מספר מומים ממערכות אלו מכוון לפגיעה ראשונית במזודרם בשבוע 3."
+      },
+      {
+        num: 9, x: 79, y: 36,
+        symbol: "דגם האוריגמי המקופל לצורת C (Longitudinal Folding)",
+        fact: "קיפול אורכי (שבוע 4): קיפול הראש מכניס את הלב וחלל הפריקרד לחזה ויוצר את המעי הקדמי (Foregut). קיפול הזנב מכניס את גבעול החיבור והאלנטואיס (שלפוחית השתן) ליצירת חבל הטבור והמעי האחורי (Hindgut).",
+        pearl: "האלנטואיס נכנס קדמית עם קיפול הזנב ותורם להיווצרות שלפוחית השתן."
+      },
+      {
+        num: 10, x: 84, y: 65,
+        symbol: "דופן הבטן הנעטפת ולולאת המעי (Lateral Folding & Herniation)",
+        fact: "קיפול צדדי (שבוע 4) סוגר את דופן הבטן הקדמית ויוצר את המעי האמצעי (Midgut) וחלל הפריטונאום.",
+        pearl: "בשבועות 6–10 מתרחש בקע טבורי פיזיולוגי תקין של המעי האמצעי לתוך חבל הטבור בגלל צפיפות בבטן מהכבד הגדול והכליות הזמניות."
+      },
+      {
+        num: 11, x: 92, y: 46,
+        symbol: "המראה ההפוכה והמטאטאים בקורים (Kartagener Mirror)",
+        fact: "אסימטריית שמאל-ימין (שבוע 3) נקבעת ע״י זרימת ריסונים סביב הפרימיטיב נוד (Nodal, Pitx-2, Shh, Lefty-1). מוטציות גורמות ל־Situs inversus (תקין תפקודית לרוב) או Dextrocardia.",
+        pearl: "פגם כללי בריסונים גורם לתסמונת קרטגנר (Kartagener's syndrome): Situs inversus בשילוב בעיות נשימה ופוריות."
+      }
+    ];
+
+    function renderPart(data, stageId, legendId, prefix) {
+      const stage = document.getElementById(stageId);
+      const legend = document.getElementById(legendId);
+      data.forEach(item => {
+        const pin = document.createElement("button");
+        pin.className = "pin";
+        pin.id = `${prefix}-pin-${item.num}`;
+        pin.style.left = item.x + "%";
+        pin.style.top = item.y + "%";
+        pin.textContent = item.num;
+        pin.title = item.symbol;
+        pin.onclick = () => focusItem(prefix, item.num, true);
+        stage.appendChild(pin);
+
+        const card = document.createElement("div");
+        card.className = "card";
+        card.id = `${prefix}-card-${item.num}`;
+        card.innerHTML = `
+          <div class="card-header">
+            <span class="card-num">${item.num}</span>
+            <span class="symbol-title">${item.symbol}</span>
+          </div>
+          <div class="fact-body">
+            <div>${item.fact}</div>
+            <div class="pearl"><strong>Clinical Pearl:</strong> ${item.pearl}</div>
+          </div>
+        `;
+        card.onclick = () => {
+          if (document.body.classList.contains("quiz-mode")) {
+            card.classList.toggle("revealed");
+          }
+          focusItem(prefix, item.num, false);
+        };
+        legend.appendChild(card);
+      });
+    }
+
+    function focusItem(prefix, num, scrollToCard) {
+      document.querySelectorAll(`[id^="${prefix}-pin-"]`).forEach(el => el.classList.remove("active"));
+      document.querySelectorAll(`[id^="${prefix}-card-"]`).forEach(el => el.classList.remove("active"));
+      const pin = document.getElementById(`${prefix}-pin-${num}`);
+      const card = document.getElementById(`${prefix}-card-${num}`);
+      if (pin) pin.classList.add("active");
+      if (card) {
+        card.classList.add("active");
+        if (scrollToCard) {
+          card.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }
+    }
+
+    function switchPart(partId, btn) {
+      document.querySelectorAll(".part-section").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(partId).classList.add("active");
+      btn.classList.add("active");
+    }
+
+    function toggleQuiz() {
+      const active = document.body.classList.toggle("quiz-mode");
+      const btn = document.getElementById("quizBtn");
+      btn.classList.toggle("active", active);
+      if (!active) {
+        document.querySelectorAll(".card").forEach(c => c.classList.remove("revealed"));
+      }
+    }
+
+    function loadLocalAudio(input, audioId) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const audio = document.getElementById(audioId);
+      audio.src = URL.createObjectURL(file);
+      audio.play().catch(() => {});
+    }
+
+    function loadLocalImage(input, imgId, phId) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const img = document.getElementById(imgId);
+      const ph = document.getElementById(phId);
+      img.src = URL.createObjectURL(file);
+      img.style.display = "block";
+      if (ph) ph.style.display = "none";
+    }
+
+    renderPart(partAData, "stageA", "legendA", "A");
+    renderPart(partBData, "stageB", "legendB", "B");
+  </script>
+</body>
+</html>

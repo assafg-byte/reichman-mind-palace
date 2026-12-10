@@ -21,6 +21,153 @@
       "mnemonic_type": "phonetic",
       "notes": "Platelets = plates (e.g., stacked plates for thrombocytosis, shattered plates for thrombocytopenia).",
       "courses": ["example"]
+    },
+    {
+      "concept": "Morula / Compaction / Hatching",
+      "base_symbol": "morula_berry",
+      "mnemonic_type": "phonetic",
+      "notes": "Morula = mulberry berry cluster compacted in glass bubble (zona pellucida) and bursting out (hatching).",
+      "courses": ["embryology"]
+    },
+    {
+      "concept": "Cytotrophoblast & Syncytiotrophoblast / Decidua",
+      "base_symbol": "trophoblast_vines",
+      "mnemonic_type": "visual_metaphor",
+      "notes": "Creeping purple-gold root vines tapping into red blood lacunae while shielding the inner embryo capsule.",
+      "courses": ["embryology"]
+    },
+    {
+      "concept": "Beta-hCG & Corpus Luteum / EPF",
+      "base_symbol": "hcg_beacon",
+      "mnemonic_type": "visual_metaphor",
+      "notes": "Brass lighthouse beacon beaming golden light onto yellow moon clock (Corpus Luteum), with silver whistle (EPF).",
+      "courses": ["embryology"]
+    },
+    {
+      "concept": "Bilaminar Disc (Epiblast & Hypoblast)",
+      "base_symbol": "bilaminar_bunk",
+      "mnemonic_type": "visual_metaphor",
+      "notes": "Two-tier bunk bed (blue top Epiblast + amniotic canopy, yellow bottom Hypoblast + yolk sac) suspended by braided connecting stalk.",
+      "courses": ["embryology"]
+    },
+    {
+      "concept": "Prechordal Plate (Day 14 Head Organizer)",
+      "base_symbol": "prechordal_compass",
+      "mnemonic_type": "visual_metaphor",
+      "notes": "Brass ship compass with 14d engraving determining cranial-caudal axis and head organizer.",
+      "courses": ["embryology"]
+    },
+    {
+      "concept": "Ectopic Pregnancy / Cilia Failure",
+      "base_symbol": "ectopic_cilia",
+      "mnemonic_type": "visual_metaphor",
+      "notes": "Clogged narrow side-tunnel lined with limp frozen broom bristles (cilia) blocking a lantern-train.",
+      "courses": ["embryology"]
+    },
+    {
+      "concept": "Hydatidiform Mole (Complete vs Partial)",
+      "base_symbol": "hydatidiform_mole",
+      "mnemonic_type": "visual_metaphor",
+      "notes": "Overflowing cluster of translucent white grape balloons under red-zone pressure gauge (sky-high beta-hCG) with empty vs normal egg jar.",
+      "courses": ["embryology"]
+    },
+    {
+      "concept": "Twins (DC/DA, MC/DA, MC/MA)",
+      "base_symbol": "twin_tracks",
+      "mnemonic_type": "visual_metaphor",
+      "notes": "Three parallel railway tracks with separate vs shared roofs and tents/tangled ropes.",
+      "courses": ["embryology"]
+    },
+    {
+      "concept": "Early Spontaneous Abortion / Chromosomal Abnormalities",
+      "base_symbol": "chromosomal_crack",
+      "mnemonic_type": "visual_metaphor",
+      "notes": "Broken X-chromosome-shaped crack in stone platform with >50% warning sign.",
+      "courses": ["embryology"]
+    },
+    {
+      "concept": "Contraception (IUD, Morning-After Pill, OCP, Male Shot)",
+      "base_symbol": "contraceptive_shield",
+      "mnemonic_type": "visual_metaphor",
+      "notes": "Copper T-shaped anchor and alarm bell blocking implantation on platform, red stop-gate blocking ovulation.",
+      "courses": ["embryology"]
+    },
+    {
+      "concept": "Gastrulation & Primitive Streak",
+      "base_symbol": "primitive_streak_zipper",
+      "mnemonic_type": "visual_metaphor",
+      "notes": "Golden zipper opening down blue epiblast sheet pouring red mesoderm and yellow endoderm ribbons; two sealed rivets for bilaminar membranes.",
+      "courses": ["embryology"]
+    },
+    {
+      "concept": "Teratoma (Primitive Streak Remnant)",
+      "base_symbol": "teratoma_teeth_bag",
+      "mnemonic_type": "visual_metaphor",
+      "notes": "Bulging velvet sack spilling teeth, hair, and cartilage from all 3 germ layers (never trophoblast).",
+      "courses": ["embryology"]
+    },
+    {
+      "concept": "Notochord / Nucleus Pulposus / Chordoma",
+      "base_symbol": "notochord_rod",
+      "mnemonic_type": "visual_metaphor",
+      "notes": "Sleek red structural rod inducing neural plate, persisting as jelly cushions between spine blocks; dark trapped lump = chordoma.",
+      "courses": ["embryology"]
+    },
+    {
+      "concept": "Neurulation & Neural Tube",
+      "base_symbol": "neural_tube",
+      "mnemonic_type": "visual_metaphor",
+      "notes": "Folded blue paper groove closing into hollow blue cylinder (CNS).",
+      "courses": ["embryology"]
+    },
+    {
+      "concept": "Neural Crest (EMT & Derivatives)",
+      "base_symbol": "neural_crest_butterflies",
+      "mnemonic_type": "visual_metaphor",
+      "notes": "Glowing butterflies lifting off closing neural tube toward jawbone, adrenal hat, aorticopulmonary septum, and melanocyte skin spots.",
+      "courses": ["embryology"]
+    },
+    {
+      "concept": "Somites (Dermatome, Myotome, Sclerotome)",
+      "base_symbol": "somite_blocks",
+      "mnemonic_type": "visual_metaphor",
+      "notes": "Paired red wooden blocks holding leather patch (dermatome), muscle spring (myotome, striated only), and bone chisel (sclerotome).",
+      "courses": ["embryology"]
+    },
+    {
+      "concept": "Intermediate & Lateral Mesoderm",
+      "base_symbol": "mesoderm_trifecta",
+      "mnemonic_type": "visual_metaphor",
+      "notes": "Kidney-shaped copper pipes (urinary/genital) beside split red sheet enclosing three glass coelom chambers with heart pumps.",
+      "courses": ["embryology"]
+    },
+    {
+      "concept": "VACTERL & Sirenomelia",
+      "base_symbol": "sirenomelia_mermaid",
+      "mnemonic_type": "visual_metaphor",
+      "notes": "Sculpted mermaid tail with fused legs beside mismatched spine, heart, and kidney parts.",
+      "courses": ["embryology"]
+    },
+    {
+      "concept": "Longitudinal Folding (Head & Tail Folds)",
+      "base_symbol": "folding_origami",
+      "mnemonic_type": "visual_metaphor",
+      "notes": "C-shaped origami model tucking glowing heart into chest (foregut) and braided umbilical cord + allantois pouch underneath (hindgut).",
+      "courses": ["embryology"]
+    },
+    {
+      "concept": "Lateral Folding & Physiological Umbilical Herniation",
+      "base_symbol": "lateral_fold_hernia",
+      "mnemonic_type": "visual_metaphor",
+      "notes": "Side paper flaps closing belly wall with coiled midgut loop peeking into umbilical cord next to large liver (Weeks 6-10).",
+      "courses": ["embryology"]
+    },
+    {
+      "concept": "Left-Right Asymmetry & Kartagener Syndrome",
+      "base_symbol": "kartagener_mirror",
+      "mnemonic_type": "visual_metaphor",
+      "notes": "Gilded mirror reversing heart/organs (situs inversus) with cobwebbed brooms (immotile cilia) beside lungs.",
+      "courses": ["embryology"]
     }
   ]
 }
