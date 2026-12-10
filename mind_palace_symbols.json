@@ -299,6 +299,14 @@
       "hebrew": "ניידת סירנה שבורה מתנגשת בטריילר שואב אבק",
       "mnemonic_type": "phonetic",
       "courses": ["אמבריולוגיה"]
+    },
+    "aromatase": {
+      "concept": "Aromatase",
+      "base_symbol": "Glowing crystal aroma-perfume bottle",
+      "hebrew": "בקבוק בושם ארומטי זוהר",
+      "english_prompt_token": "glowing crystal perfume atomizer bottle spraying sparkling pink mist",
+      "mnemonic_type": "phonetic",
+      "courses": ["אמבריולוגיה"]
     }
   }
 }
