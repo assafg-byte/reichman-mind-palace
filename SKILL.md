@@ -54,11 +54,11 @@ Execute this pipeline in sequential stages so each stage stays focused and avoid
    - Accurate clickable numbered pins (`1`, `2`, `3`...) overlaid on the scene image (plus a manual image-picker fallback).
    - A decoder legend underneath mapping each number to its recurring symbol, medical fact, and **Clinical Pearl**.
    - An **Active Recall (Quiz) mode** toggle that blurs/hides explanations until clicked.
-5. **Update Lexicon (Mandatory Every Session):** At the end of **every session**, update `mind_palace_symbols.json` with all newly approved concepts, `base_symbol` tokens, states, and course tags. Treat the initial `mind_palace_symbols.json` strictly as a starter template—the goal is for the student to build and grow their own persistent lexicon across sessions. If your environment cannot write to local files directly, output the updated JSON entries (or full `mind_palace_symbols.json`) at the end of the session so the student can save it themselves.
+5. **Update Shared Lexicon (Mandatory Every Session):** At the end of **every session**, update `mind_palace_symbols.json` with all newly approved concepts, `base_symbol` tokens, states, and course tags. Treat the initial `mind_palace_symbols.json` strictly as a starter template for a **shared visual language** across all courses and students—updating it every session ensures everyone uses the exact same symbols consistently across courses. If your environment cannot write to local files directly, output the updated JSON entries (or full `mind_palace_symbols.json`) at the end of the session so they can be saved and shared back to the repository.
 
 ## Gotchas
 
-- Never end a session without updating `mind_palace_symbols.json` (or providing the updated JSON entries when file-write access is unavailable); the starter lexicon must grow with every session.
+- Never end a session without updating `mind_palace_symbols.json` (or providing the updated JSON entries when file-write access is unavailable); the shared lexicon must grow consistently across every session and course.
 - Never put >12 independent visual anchors in one prompt; split the scene instead.
 - Never spoil active recall by printing full medical term labels over every visual symbol.
 - Never bake numbered circles into the generated image if an HTML pin overlay is planned.
