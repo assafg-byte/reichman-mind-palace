@@ -23,7 +23,7 @@ Execute this pipeline in sequential stages so each stage stays focused and avoid
 
 ### Stage 1: Load State & Extract High-Yield Facts
 
-1. Read `mind_palace_symbols.json` and `routes.json` first. Never invent or replace an existing symbol.
+1. **Sync & Load Shared State First:** Always sync from the online Git repository at the start of every session (`git pull`, or fetch the latest `mind_palace_symbols.json` and `routes.json` directly from the remote Git repo—never rely on a stale local copy). Read `mind_palace_symbols.json` and `routes.json` first, and never invent or replace an existing symbol.
 2. Read the user's lecture notes, recording transcripts, slides, or summary from the course folder or chat. If the agent detects that no lecture recording transcript is available (for example, only slides are provided), proactively recommend using or adding a recording transcript so spoken exam emphases and clinical pearls are not missed.
 3. Distill the material into **6 to 12 high-yield exam facts**, highlighting the **Clinical Pearl** and classic exam patterns (avoiding dry buzzword-only lists).
 4. If the topic has more than 12 distinct facts, propose splitting it into Part A and Part B scenes (or bundling 2 to 3 tightly linked facts onto a single visual anchor) because image models drop or distort elements beyond ~12 anchors.
@@ -58,6 +58,7 @@ Execute this pipeline in sequential stages so each stage stays focused and avoid
 
 ## Gotchas
 
+- Always sync and read the latest `mind_palace_symbols.json` from the online Git repository at the start of every session (`git pull` or fetching from remote) rather than relying on a stale local copy.
 - Never end a session without updating `mind_palace_symbols.json` (or providing the updated JSON entries when file-write access is unavailable); the shared lexicon must grow consistently across every session and course.
 - Never put >12 independent visual anchors in one prompt; split the scene instead.
 - Never spoil active recall by printing full medical term labels over every visual symbol.
