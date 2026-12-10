@@ -299,6 +299,7 @@
       <button class="tab-btn" onclick="switchPart('partB', this)">חלק ב׳: אבחון טרום-השרשתי (PGT)</button>
     </div>
     <div class="action-btns">
+      <button class="quiz-toggle" id="exportBtn" onclick="exportStandaloneHtml()" style="border-color: #22c55e;"><span>שמור HTML אחוד עם תמונות מוטמעות</span></button>
       <button class="quiz-toggle" id="pinsBtn" onclick="togglePins()"><span>הסתר סיכות</span></button>
       <button class="quiz-toggle" id="quizBtn" onclick="toggleQuiz()"><span>מצב שליפה פעילה (חידון)</span></button>
     </div>
@@ -312,9 +313,12 @@
           <label class="file-label">טען פודקאסט חלק א׳ (.wav)<input type="file" accept="audio/*" onchange="loadLocalAudio(this, 'audioA')" /></label>
           <label class="file-label">טען תמונת חלק א׳<input type="file" accept="image/*" onchange="loadLocalImage(this, 'imgA', 'phA')" /></label>
         </div>
-        <div class="palace-stage" id="stageA">
+        <div class="palace-stage" id="stageA" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event, 'imgA', 'phA')">
           <img id="imgA" src="lec4_partA.jpg" alt="ארמון הזיכרון הרצאה 4 חלק א׳" onerror="this.style.display='none'; document.getElementById('phA').style.display='block';" />
-          <div id="phA" class="img-placeholder" style="display:none;">לא נמצאה התמונה <code>lec4_partA.jpg</code> באותה תיקייה — לחץ על <strong>טען תמונת חלק א׳</strong> למעלה כדי לבחור את התמונה מהמחשב.</div>
+          <div id="phA" class="img-placeholder" style="display:none;">
+            <strong>גרור ושחרר לכאן את תמונת חלק א׳</strong> (ישירות מהצ׳אט או מהמחשב), או לחץ על <strong>טען תמונת חלק א׳</strong> למעלה.<br/>
+            לאחר הטעינה, לחץ על <strong>שמור HTML אחוד עם תמונות מוטמעות</strong> כדי שהתמונות יישמרו קבוע בתוך הקובץ!
+          </div>
         </div>
       </div>
       <div class="legend-grid" id="legendA"></div>
@@ -343,9 +347,12 @@
           <label class="file-label">טען פודקאסט חלק ב׳ (.wav)<input type="file" accept="audio/*" onchange="loadLocalAudio(this, 'audioB')" /></label>
           <label class="file-label">טען תמונת חלק ב׳<input type="file" accept="image/*" onchange="loadLocalImage(this, 'imgB', 'phB')" /></label>
         </div>
-        <div class="palace-stage" id="stageB">
+        <div class="palace-stage" id="stageB" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event, 'imgB', 'phB')">
           <img id="imgB" src="lec4_partB.jpg" alt="ארמון הזיכרון הרצאה 4 חלק ב׳" onerror="this.style.display='none'; document.getElementById('phB').style.display='block';" />
-          <div id="phB" class="img-placeholder" style="display:none;">לא נמצאה התמונה <code>lec4_partB.jpg</code> באותה תיקייה — לחץ על <strong>טען תמונת חלק ב׳</strong> למעלה כדי לבחור את התמונה מהמחשב.</div>
+          <div id="phB" class="img-placeholder" style="display:none;">
+            <strong>גרור ושחרר לכאן את תמונת חלק ב׳</strong> (ישירות מהצ׳אט או מהמחשב), או לחץ על <strong>טען תמונת חלק ב׳</strong> למעלה.<br/>
+            לאחר הטעינה, לחץ על <strong>שמור HTML אחוד עם תמונות מוטמעות</strong> כדי שהתמונות יישמרו קבוע בתוך הקובץ!
+          </div>
         </div>
       </div>
       <div class="legend-grid" id="legendB"></div>
@@ -579,14 +586,62 @@
       audio.play().catch(() => {});
     }
 
+    function setImageFromFile(file, imgId, phId) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = document.getElementById(imgId);
+        const ph = document.getElementById(phId);
+        img.src = e.target.result;
+        img.style.display = "block";
+        if (ph) ph.style.display = "none";
+      };
+      reader.readAsDataURL(file);
+    }
+
     function loadLocalImage(input, imgId, phId) {
       const file = input.files && input.files[0];
-      if (!file) return;
-      const img = document.getElementById(imgId);
-      const ph = document.getElementById(phId);
-      img.src = URL.createObjectURL(file);
-      img.style.display = "block";
-      if (ph) ph.style.display = "none";
+      setImageFromFile(file, imgId, phId);
+    }
+
+    function handleDragOver(e) {
+      e.preventDefault();
+      e.currentTarget.style.outline = "2px dashed #38bdf8";
+    }
+
+    function handleDragLeave(e) {
+      e.currentTarget.style.outline = "none";
+    }
+
+    function handleDrop(e, imgId, phId) {
+      e.preventDefault();
+      e.currentTarget.style.outline = "none";
+      const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (file) setImageFromFile(file, imgId, phId);
+    }
+
+    async function exportStandaloneHtml() {
+      const btn = document.getElementById("exportBtn");
+      const span = btn.querySelector("span");
+      span.textContent = "שומר קובץ אחוד...";
+      const clone = document.documentElement.cloneNode(true);
+      ["imgA", "imgB"].forEach(id => {
+        const live = document.getElementById(id);
+        const target = clone.querySelector("#" + id);
+        if (live && target && live.src && live.src.startsWith("data:")) {
+          target.setAttribute("src", live.src);
+          target.style.display = "block";
+          const ph = clone.querySelector(id === "imgA" ? "#phA" : "#phB");
+          if (ph) ph.style.display = "none";
+        }
+      });
+      const blob = new Blob(["<!DOCTYPE html>\n" + clone.outerHTML], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "הרצאה_04_ייעוץ_טרום_הריוני_ו_PGT_עם_תמונות.html";
+      a.click();
+      span.textContent = "נשמר! (כולל תמונות)";
+      setTimeout(() => { span.textContent = "שמור HTML אחוד עם תמונות מוטמעות"; }, 2500);
     }
 
     function copyScript(event, id, btn) {

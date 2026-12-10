@@ -36,10 +36,7 @@
       border-bottom: 1px solid var(--border);
       padding: 20px 24px;
     }
-    .header-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-    }
+    .header-inner { max-width: 1200px; margin: 0 auto; }
     .course-badge {
       display: inline-block;
       background: rgba(56, 189, 248, 0.15);
@@ -51,10 +48,7 @@
       font-weight: 600;
       margin-bottom: 8px;
     }
-    h1 {
-      margin: 0 0 8px 0;
-      font-size: 1.75rem;
-    }
+    h1 { margin: 0 0 8px 0; font-size: 1.75rem; }
     .counting-rule {
       background: rgba(168, 85, 247, 0.12);
       border-right: 4px solid var(--accent-2);
@@ -72,14 +66,10 @@
       margin-top: 12px;
       font-size: 0.9rem;
     }
-    .number-guide summary {
-      cursor: pointer;
-      font-weight: 700;
-      color: var(--accent);
-    }
+    .number-guide summary { cursor: pointer; font-weight: 700; color: var(--accent); }
     .number-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
       gap: 8px;
       margin-top: 10px;
     }
@@ -91,15 +81,8 @@
       font-size: 0.85rem;
       color: #e2e8f0;
     }
-    .num-chip strong {
-      color: #38bdf8;
-      font-size: 0.95rem;
-    }
-    .num-example {
-      margin-top: 10px;
-      font-size: 0.85rem;
-      color: #cbd5e1;
-    }
+    .num-chip strong { color: #38bdf8; font-size: 0.95rem; }
+    .num-example { margin-top: 10px; font-size: 0.85rem; color: #cbd5e1; }
     .controls-bar {
       max-width: 1200px;
       margin: 18px auto 0;
@@ -110,11 +93,7 @@
       align-items: center;
       justify-content: space-between;
     }
-    .tabs {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .tabs { display: flex; gap: 10px; flex-wrap: wrap; }
     .tab-btn {
       background: var(--surface);
       color: var(--muted);
@@ -126,16 +105,8 @@
       font-weight: 600;
       transition: all 0.2s;
     }
-    .tab-btn.active {
-      background: var(--accent);
-      color: #0f172a;
-      border-color: var(--accent);
-    }
-    .action-btns {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
+    .tab-btn.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+    .action-btns { display: flex; gap: 10px; flex-wrap: wrap; }
     .quiz-toggle {
       background: var(--surface);
       color: var(--text);
@@ -149,21 +120,10 @@
       align-items: center;
       gap: 8px;
     }
-    .quiz-toggle.active {
-      background: var(--pearl-border);
-      color: #0f172a;
-    }
-    main {
-      max-width: 1200px;
-      margin: 20px auto 60px;
-      padding: 0 24px;
-    }
-    .part-section {
-      display: none;
-    }
-    .part-section.active {
-      display: block;
-    }
+    .quiz-toggle.active { background: var(--pearl-border); color: #0f172a; }
+    main { max-width: 1200px; margin: 20px auto 60px; padding: 0 24px; }
+    .part-section { display: none; }
+    .part-section.active { display: block; }
     .media-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -171,18 +131,8 @@
       padding: 16px;
       margin-bottom: 20px;
     }
-    .audio-row {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-    audio {
-      flex: 1;
-      min-width: 260px;
-      height: 40px;
-    }
+    .audio-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 14px; }
+    audio { flex: 1; min-width: 260px; height: 40px; }
     .file-label {
       display: inline-block;
       background: var(--surface-2);
@@ -194,9 +144,7 @@
       font-size: 0.88rem;
       font-weight: 600;
     }
-    .file-label input {
-      display: none;
-    }
+    .file-label input { display: none; }
     .palace-stage {
       position: relative;
       width: 100%;
@@ -205,23 +153,15 @@
       background: #0b1120;
       border: 1px solid var(--border);
     }
-    .palace-stage img {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-    .img-placeholder {
-      padding: 48px 20px;
-      text-align: center;
-      color: var(--muted);
-    }
+    .palace-stage img { display: block; width: 100%; height: auto; }
+    .img-placeholder { padding: 48px 20px; text-align: center; color: var(--muted); }
     .pin {
       position: absolute;
       transform: translate(-50%, -50%);
       width: 26px;
       height: 26px;
       border-radius: 50%;
-      background: rgba(239, 68, 68, 0.88);
+      background: rgba(239, 68, 68, 0.9);
       color: #fff;
       border: 2px solid #fff;
       font-weight: 800;
@@ -234,20 +174,9 @@
       transition: transform 0.15s, background 0.15s, opacity 0.2s;
       z-index: 5;
     }
-    .pin:hover, .pin.active {
-      transform: translate(-50%, -50%) scale(1.22);
-      background: var(--pin-active);
-      z-index: 10;
-    }
-    body.hide-pins .pin {
-      opacity: 0;
-      pointer-events: none;
-    }
-    .legend-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-      gap: 14px;
-    }
+    .pin:hover, .pin.active { transform: translate(-50%, -50%) scale(1.22); background: var(--pin-active); z-index: 10; }
+    body.hide-pins .pin { opacity: 0; pointer-events: none; }
+    .legend-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -256,17 +185,8 @@
       transition: border-color 0.2s, box-shadow 0.2s;
       cursor: pointer;
     }
-    .card.active {
-      border-color: var(--pin-active);
-      box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.35);
-    }
-    .card-header {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 10px;
-      flex-wrap: wrap;
-    }
+    .card.active { border-color: var(--pin-active); box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.35); }
+    .card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
     .card-num {
       width: 28px;
       height: 28px;
@@ -279,25 +199,13 @@
       justify-content: center;
       flex-shrink: 0;
     }
-    .card.active .card-num {
-      background: var(--pin-active);
-    }
-    .week-badge {
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-      color: #fff;
-    }
+    .card.active .card-num { background: var(--pin-active); }
+    .week-badge { font-size: 0.78rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; color: #fff; }
     .w1 { background: var(--w1); }
     .w2 { background: var(--w2); }
     .w3 { background: var(--w3); color: #0f172a; }
     .w4 { background: var(--w4); }
-    .symbol-title {
-      font-weight: 700;
-      font-size: 1.02rem;
-      color: var(--accent);
-    }
+    .symbol-title { font-weight: 700; font-size: 1.02rem; color: var(--accent); }
     .hook-note {
       font-size: 0.86rem;
       color: #cbd5e1;
@@ -306,11 +214,7 @@
       border-radius: 6px;
       margin-bottom: 8px;
     }
-    .fact-body {
-      font-size: 0.94rem;
-      color: #e2e8f0;
-      transition: filter 0.2s;
-    }
+    .fact-body { font-size: 0.94rem; color: #e2e8f0; transition: filter 0.2s; }
     .pearl {
       margin-top: 10px;
       background: var(--pearl-bg);
@@ -320,10 +224,7 @@
       font-size: 0.9rem;
       color: #fde68a;
     }
-    body.quiz-mode .card:not(.revealed) .fact-body {
-      filter: blur(7px);
-      user-select: none;
-    }
+    body.quiz-mode .card:not(.revealed) .fact-body { filter: blur(7px); user-select: none; }
     body.quiz-mode .card:not(.revealed)::after {
       content: "לחץ לחשיפת ההסבר והפנינה הקלינית";
       display: block;
@@ -332,12 +233,7 @@
       color: var(--pearl-border);
       font-weight: 600;
     }
-    .en {
-      direction: ltr;
-      unicode-bidi: isolate;
-      font-weight: 600;
-      color: #bae6fd;
-    }
+    .en { direction: ltr; unicode-bidi: isolate; font-weight: 600; color: #bae6fd; }
     .script-box {
       margin-top: 20px;
       background: var(--surface);
@@ -365,10 +261,6 @@
       font-size: 0.85rem;
       font-weight: 600;
     }
-    .copy-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
-    }
     .script-text {
       margin-top: 12px;
       white-space: pre-wrap;
@@ -390,21 +282,19 @@
         <strong>כלל הספירה למבחנים:</strong> הספירה האמבריולוגית נמשכת 38 שבועות מהביוץ/הפריה, בעוד הספירה הקלינית נמשכת 40 שבועות מהווסת האחרונה (<span class="en">LNMP</span>) — תמיד הפרש של שבועיים. שבוע 1 אמבריולוגי מקביל לשבוע 3 קליני; דופק עוברי מופיע בתחילת שבוע 4 אמבריולוגי (שבוע 6 קליני).
       </div>
       <details class="number-guide">
-        <summary>איך קוראים מספרים בתמונה? מדריך שיטת <span class="en">Number-Shape</span> (0–9)</summary>
+        <summary>איך קוראים מספרים בתמונה? מדריך שיטת <span class="en">Number-Shape</span> גמישה (0–9)</summary>
         <div class="number-grid">
-          <div class="num-chip"><strong>0</strong> = גלגל / תא עגול (צורה עגולה)</div>
-          <div class="num-chip"><strong>1</strong> = מחט / מזרק (קו ישר ודק)</div>
-          <div class="num-chip"><strong>2</strong> = ברבור (צוואר מעוקל ובסיס ישר)</div>
-          <div class="num-chip"><strong>3</strong> = אזיקים / לב צדדי (שני חצאים מעוגלים)</div>
-          <div class="num-chip"><strong>4</strong> = סירת מפרש (משולש המפרש והתורן בצורת 4)</div>
-          <div class="num-chip"><strong>5</strong> = קרס (קו עליון, בטן עגולה ווו)</div>
-          <div class="num-chip"><strong>6</strong> = משרוקית (גוף עגול למטה ופייה עולה בצורת 6)</div>
-          <div class="num-chip"><strong>7</strong> = גרזן / צוק (גג ישר וידית אלכסונית)</div>
-          <div class="num-chip"><strong>8</strong> = שעון חול (שני עיגולים זה על זה)</div>
-          <div class="num-chip"><strong>9</strong> = בלון על חוט (עיגול למעלה וחוט יורד)</div>
+          <div class="num-chip"><strong>0</strong> = גלגל / חישוק אקרובט</div>
+          <div class="num-chip"><strong>1</strong> = מקל גריסיני / מוט</div>
+          <div class="num-chip"><strong>2</strong> = ברבור (ימים / שעון 2 ימים)</div>
+          <div class="num-chip"><strong>3</strong> = אזיקים (יום 3)</div>
+          <div class="num-chip"><strong>4</strong> = סירת מפרש / מפית מקופלת</div>
+          <div class="num-chip"><strong>5</strong> = קרס</div>
+          <div class="num-chip"><strong>6</strong> = דובדבן (גבעול ופרי בצורת 6)</div>
+          <div class="num-chip"><strong>8</strong> = שעון חול / זוגות</div>
         </div>
         <div class="num-example">
-          <strong>דוגמאות מהאיור:</strong> סירת מפרש (4) + משרוקית (6) = <strong>ימים 4–6</strong> (Hatching והשרשה); מחט (1) + סירה (4) = <strong>יום 14</strong> (Prechordal Plate); ברבור (2) + קרס (5) + משרוקית (6) = <strong>ימים 25–26</strong> (סגירת נוירופור קדמי).
+          <strong>דוגמאות מהאיור:</strong> סירת מפרש (4) + דובדבן (6) = <strong>ימים 4–6</strong> (<span class="en">Hatching</span> והשרשה); מקל גריסיני (1) + מפית מפרש (4) = <strong>יום 14</strong> (<span class="en">Prechordal Plate</span>); ברבור (2) + קרס (5) + דובדבן (6) = <strong>ימים 25–26</strong> (סגירת נוירופור קדמי).
         </div>
       </details>
     </div>
@@ -416,241 +306,214 @@
       <button class="tab-btn" onclick="switchPart('partB', this)">חלק ב׳: שבוע 3 (כתום) + שבוע 4 (סגול)</button>
     </div>
     <div class="action-btns">
-      <button class="quiz-toggle" id="pinsBtn" onclick="togglePins()">
-        <span>הסתר סיכות</span>
-      </button>
-      <button class="quiz-toggle" id="quizBtn" onclick="toggleQuiz()">
-        <span>מצב שליפה פעילה (חידון)</span>
-      </button>
+      <button class="quiz-toggle" id="exportBtn" onclick="exportStandaloneHtml()" style="border-color: #22c55e;"><span>שמור HTML אחוד עם תמונות מוטמעות</span></button>
+      <button class="quiz-toggle" id="pinsBtn" onclick="togglePins()"><span>הסתר סיכות</span></button>
+      <button class="quiz-toggle" id="quizBtn" onclick="toggleQuiz()"><span>מצב שליפה פעילה (חידון)</span></button>
     </div>
   </div>
 
   <main>
-    <!-- PART A -->
     <section id="partA" class="part-section active">
       <div class="media-card">
         <div class="audio-row">
           <audio id="audioA" controls src="lec3_partA_podcast.wav"></audio>
-          <label class="file-label">
-            טען פודקאסט חלק א׳ (.wav)
-            <input type="file" accept="audio/*" onchange="loadLocalAudio(this, 'audioA')" />
-          </label>
-          <label class="file-label">
-            טען תמונת חלק א׳
-            <input type="file" accept="image/*" onchange="loadLocalImage(this, 'imgA', 'phA')" />
-          </label>
+          <label class="file-label">טען פודקאסט חלק א׳ (.wav)<input type="file" accept="audio/*" onchange="loadLocalAudio(this, 'audioA')" /></label>
+          <label class="file-label">טען תמונת חלק א׳<input type="file" accept="image/*" onchange="loadLocalImage(this, 'imgA', 'phA')" /></label>
         </div>
-        <div class="palace-stage" id="stageA">
+        <div class="palace-stage" id="stageA" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event, 'imgA', 'phA')">
           <img id="imgA" src="lec3_partA.jpg" alt="ארמון הזיכרון חלק א׳ - שבוע 1 כחול ושבוע 2 ירוק" onerror="this.style.display='none'; document.getElementById('phA').style.display='block';" />
           <div id="phA" class="img-placeholder" style="display:none;">
-            לא נמצאה התמונה <code>lec3_partA.jpg</code> באותה תיקייה — לחץ על <strong>טען תמונת חלק א׳</strong> למעלה כדי לבחור את התמונה מהמחשב.
+            <strong>גרור ושחרר לכאן את תמונת חלק א׳</strong> (ישירות מהצ׳אט או מהמחשב), או לחץ על <strong>טען תמונת חלק א׳</strong> למעלה.<br/>
+            לאחר הטעינה, לחץ על <strong>שמור HTML אחוד עם תמונות מוטמעות</strong> כדי שהתמונות יישמרו קבוע בתוך הקובץ!
           </div>
         </div>
       </div>
       <div class="legend-grid" id="legendA"></div>
-      <details class="script-box">
-        <summary>
-          <span>תסריט הפודקאסט המלא – חלק א׳ (שבוע 1 כחול + שבוע 2 ירוק + עוגני ימים)</span>
-          <button type="button" class="copy-btn" onclick="copyScript(event, 'scriptA', this)">העתק תסריט</button>
-        </summary>
-        <div class="script-text" id="scriptA">מאיה: ברוכים הבאים להרצאה שלוש באמבריולוגיה, חלק א׳, המסודר בדיוק לפי השבועות של שקף 25: החדר הכחול הוא שבוע 1, והחדר הירוק הוא שבוע 2.
-איתי: לפני שמתחילים, תזכורת הזהב של דוקטור עתליה ניר: הספירה האמבריולוגית היא 38 שבועות מההפריה, והקלינית 40 שבועות מהווסת האחרונה (LNMP). תמיד הפרש של שבועיים.
-מאיה: נכנסים לחדר הכחול של שבוע 1. בעוגן 1 למעלה משמאל אנחנו פוגשים את המורה-פטל הסגולה (Morula, משורש Morus = תות/פטל) שנמחצת בכוח לתוך חגורת מכבש קומפקטית (Compaction). [עוגן מספר – יום 3]: שימו לב לאזיקי הכסף בצורת הספרה 3 שתלויים לה על החגורה (Number-Shape 3 = יום 3!). ביום 3 יש 12 עד 32 בלסטומרים, וה־Compaction הוא תנאי חובה כדי להפריד בין התאים הפנימיים לחיצוניים.
-איתי: למטה בחדר הכחול, בעוגן 2, קורה הפיצוץ של שבוע 1: רקטת בלסטר קטנה (Blastocyst) בועטת ומנפצת מבפנים את כיפת הזכוכית השקופה מהמאגר שלנו (Glass dome = Zona Pellucida) בתהליך Hatching. [עוגן מספר – ימים 4 עד 6]: על הרצפה לצד הכיפה מונחות סירת מפרש (4 = יום 4, כניסה לרחם כבלסטוציסט) ומשרוקית (6 = יום 6, סיום ה־Hatching ותחילת ההשרשה!). מתגלה כדור פנימי זוהר (Inner Cell Mass = Embryoblast, שיבנה את העובר עצמו) ומעיל טורף ומזין בחוץ (Trophoblast, שיבנה את השליה).
-מאיה: מכאן עוברים לחדר הירוק של שבוע 2! בעוגן 3 למטה משמאל, הטרופובלסט מתפצל לשניים: פועלי לבנים בודדות באתר בנייה סַיְיטוֹ (Cyto-trophoblast = Site/תא יחיד) שמזינים סִין-תמנון מאוחד ורב-גרעיני (Syncytiotrophoblast = Sync). התמנון נוגס בכלי דם ויוצר אגמי דם (Lacunae = אגמים בלטינית) והופך את האנדומטריום לעלים נושרים, הדסידואה (Decidua). והפנינה הקלינית: העובר מוגן מאחורי כיפת מגן ולעולם לא נוגע ישירות ברקמת האם.
-איתי: למעלה מעליו, בעוגן 4, נמצא המציל עם מסכת האריה מהמאגר שלנו (β-hCG), שזורק גלגל הצלה לכוורת הזהב הצהובה (Corpus Luteum). בזכותו הכוורת ממשיכה להוציא כריות זהב מרופדות (Progesterone) וכתרי אבן חן ורודים (Estrogen) שמחזיקים את רירית הרחם. [עוגן מספר – 24 עד 48 שעות]: לידם אלף נושף פאף (Elf-Puff = EPF) במשרוקית עם שעון 24–48h — הפקטור המוקדם ביותר מההפריה, אך ללא שימוש קליני.
-מאיה: במרכז החדר הירוק, בעוגן 5, ה־ICM מתחלק לדיסק הדו-שכבתי של שבוע 2 (ימים 8–14): אֶפִּי (Epiblast = מעל) משתכשך למעלה באמבטיית מים (Amnion), ומתחתיו היפּוֹפוטם צהוב (Hypoblast = מתחת) שוכב על בלון החלמון (Yolk Sac), כולם תלויים בגבעול החיבור (Connecting Stalk) בתוך הכוריון (Chorion).
-איתי: מתחת להיפופוטם, בעוגן 6, מונחת צלחת (Plate) עם מצפן זהב. [עוגן מספר – יום 14]: על הצלחת מונחים מחט (1) וסירת מפרש (4) — יחד 14, ליום 14! זו ה־Prechordal Plate שמופיעה בהיפובלסט ביום 14 ומשמשת כמארגן הראש. לידה הפנדה הקטנה מהמאגר (2nd Polar Body) מצביעה לכיוון הראש.
-מאיה: ועכשיו לפינת האסונות של שבועות 1–2 מימין: בעוגן 7, קטר אקטו-פיקניק (Ectopic Pregnancy) תקוע בתוך חצוצרה סתומה עם ריסי סִילָה ענקיים וקפואים (Cilia). בעוגן 8, חפרפרת משוגעת (Hydatidiform Mole) מנפחת שלפוחיות מים (Hydatid) בלי תינוק, כשמציל האריה (hCG) טס בטיל לשמיים — במולה מלאה ה־DNA אבהי בלבד ויש סיכון לממאירות, ובחלקית הוא טריפלואידי ולרוב שפיר. חובה לעקוב אחרי β-hCG עד אפס.
-איתי: בעוגן 9, טווסים תאומים (Twins) ב־3 סידורי כורסאות כּוֹרִי (Chorion) ואמבטיות אמניון (Amnion): דיזיגוטיים תמיד 2 כורסאות ו־2 אמבטיות (DC/DA); מונוזיגוטיים תלויים בזמן הפיצול — מוקדם ייתן DC/DA, שלב ה־ICM ייתן MC/DA, ומאוחר אחרי האמניון ייתן MC/MA עם ספגטי של חבל טבור וסיכון לתסמונת מעבר דם ותאומים סיאמיים.
-מאיה: ולמטה: בעוגן 10, כְּרוּם-זומבי מרוסק (Chromo-some) נופל מעגלת Abort אדומה ליד שלט מעל 50% (הפלות טבעיות מוקדמות). ובעוגן 11 בשער היציאה, התקן T נחושת וכרית זהב (גלולת היום שאחרי) חוסמים השתרשות; גלולה משולבת כולאת בכלוב את הגנרל (GnRH), הדייג (FSH) והאריה (LH); וזריקת הגבר עם כרית הזהב והמשקולת (Testosterone) עושה דובי עצוב (דיכאון + אוליגוספרמיה ביעילות 96%).</div>
-      </details>
     </section>
 
-    <!-- PART B -->
     <section id="partB" class="part-section">
       <div class="media-card">
         <div class="audio-row">
           <audio id="audioB" controls src="lec3_partB_podcast.wav"></audio>
-          <label class="file-label">
-            טען פודקאסט חלק ב׳ (.wav)
-            <input type="file" accept="audio/*" onchange="loadLocalAudio(this, 'audioB')" />
-          </label>
-          <label class="file-label">
-            טען תמונת חלק ב׳
-            <input type="file" accept="image/*" onchange="loadLocalImage(this, 'imgB', 'phB')" />
-          </label>
+          <label class="file-label">טען פודקאסט חלק ב׳ (.wav)<input type="file" accept="audio/*" onchange="loadLocalAudio(this, 'audioB')" /></label>
+          <label class="file-label">טען תמונת חלק ב׳<input type="file" accept="image/*" onchange="loadLocalImage(this, 'imgB', 'phB')" /></label>
         </div>
-        <div class="palace-stage" id="stageB">
+        <div class="palace-stage" id="stageB" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event, 'imgB', 'phB')">
           <img id="imgB" src="lec3_partB.jpg" alt="ארמון הזיכרון חלק ב׳ - שבוע 3 כתום ושבוע 4 סגול" onerror="this.style.display='none'; document.getElementById('phB').style.display='block';" />
           <div id="phB" class="img-placeholder" style="display:none;">
-            לא נמצאה התמונה <code>lec3_partB.jpg</code> באותה תיקייה — לחץ על <strong>טען תמונת חלק ב׳</strong> למעלה כדי לבחור את התמונה מהמחשב.
+            <strong>גרור ושחרר לכאן את תמונת חלק ב׳</strong> (ישירות מהצ׳אט או מהמחשב), או לחץ על <strong>טען תמונת חלק ב׳</strong> למעלה.<br/>
+            לאחר הטעינה, לחץ על <strong>שמור HTML אחוד עם תמונות מוטמעות</strong> כדי שהתמונות יישמרו קבוע בתוך הקובץ!
           </div>
         </div>
       </div>
       <div class="legend-grid" id="legendB"></div>
-      <details class="script-box">
-        <summary>
-          <span>תסריט הפודקאסט המלא – חלק ב׳ (שבוע 3 כתום + שבוע 4 סגול + עוגני ימים)</span>
-          <button type="button" class="copy-btn" onclick="copyScript(event, 'scriptB', this)">העתק תסריט</button>
-        </summary>
-        <div class="script-text" id="scriptB">מאיה: ברוכים הבאים לחלק ב׳ של הרצאה שלוש, שמחולק בצורה חדה לפי שקף 25: האזור הכתום משמאל הוא שבוע 3 (גסטרולציה ונגזרות שלוש השכבות), והאזור הסגול מימין הוא שבוע 4 (סגירה, קיפול ופתולוגיות).
-איתי: נתחיל באזור הכתום של שבוע 3, בעוגן 1 בקצה השמאלי: הכביש הפרימיטיבי בבנייה שעוד לא נסלל (Primitive Street = Primitive Streak). תאי האפיבלסט הכחולים צועדים דרכו פנימה בגסטרולציה ובונים את כל שלוש שכבות הנבט: אקטודרם (כחול), מזודרם (אדום) ואנדודרם (צהוב). שני המנעולים האטומים לידו מזכירים שרק הממברנה האורופרינגיאלית, הממברנה הקלואקלית ולאורך הנוטוכורד נשארים ללא מזודרם.
-מאיה: למעלה בעוגן 2: האֶקְטוֹ-שריון החיצוני הכחול (Ectoderm = חיצוני) מתמיין ל־Surface Ectoderm (אפידרמיס וחושים: עין, אוזן, אף) ולנוירו-אקטודרם שמתגלגל לצינור עצבי כחול וזוהר (Neural Tube = מערכת העצבים המרכזית, מוח וחוט שדרה). משיא הגל שלו, הרכס העצבי (Neural Crest), גולשים פרפרים בתהליך EMT (מודל לגרורות) אל מערכת העצבים ההיקפית (PNS), עצמות הראש והצוואר, מדולת האדרנל, המחיצה האאורטיקופולמונרית בלב ומלנוציטים (שנלכדים בדרמיס ככתמים מונגוליים).
-איתי: למטה בעוגן 3: הכורה עם מצלמת האנדוסקופ (Endo = פנימי) נכנס למערה הפנימית הצהובה של ה־Embryonic Endoderm, ומוצא שם את מערכת העיכול (קיבה ומעיים) ואת מערכת הנשימה (זוג ריאות), יחד עם שלפוחית השתן, כבד, לבלב, תירואיד ופאראתירואיד.
-מאיה: במרכז בעוגן 4: תו מוזיקלי (Noto-) שיושב על מיתר גיטרה אדום (Chord = Notochord) מתחת לצינור העצבי, מנגן ומשרה עליו להתפתח, ואז מתנוון בתוך גופי החוליות ונשאר תקין רק ככריות הג׳לי בין החוליות (Nucleus Pulposus). הפנינה הקלינית: גוש קוצני סורר שנשאר לכוד בתוך גוף החוליה הופך לגידול הממאיר האיטי כורדומה (Chordoma) בבסיס הגולגולת או באזור הלומבוסקרלי.
-איתי: מתחת לזה בעוגן 5, שלוש נגזרות המזודרם (Meso = אמצע) לפי שקף 25: קוביות הגוף האדומות של ה־Paraxial Mesoderm (Somites = גוף) שמחזיקות עור (Dermatome), קפיץ שריר שלדי משורטט בלבד (Myotome) ועצם/סחוס (Sclerotome); צינורות הכליה ואיברי המין של ה־Intermediate Mesoderm; והכנפיים הצדדיות של ה־Lateral Mesoderm סביב שלוש בועות חללי הגוף (פריקרד, פלאורה ופריטונאום) שבונות את הלב וכלי הדם, שריר חלק ורקמת חיבור.
-מאיה: ולמעלה באזור הכתום, בעוגן 6: שתי מכוניות הקארטינג (Kartagener's syndrome) מול המראה ההפוכה עם ריסי סִילָה קפואים (Cilia) על הגג — פגם בריסונים סביב הפרימיטיב נוד (Nodal, Pitx-2) שגורם ל־Situs inversus או Dextrocardia יחד עם בעיות נשימה ופוריות.
-איתי: עכשיו עוברים לאזור הסגול של שבוע 4 מימין! בעוגן 7 למעלה, מפלצת השיניים והשיער (Teratoma, מהמילה היוונית Teras = מפלצת) קופצת מתוך בור בכביש הפרימיטיבי. [עוגן מספר – סוף שבוע 4]: ממש מתחת לבור יושבת סירת מפרש סגולה (Number-Shape 4 = סוף שבוע 4!), שמזכירה שהפס הקדמוני חייב להיעלם עד סוף שבוע 4. היא מכילה רקמות מכל 3 שכבות הנבט (שיניים, שיער, סחוס), אך לעולם לא טרופובלסט!
-מאיה: במרכז האזור הסגול, בעוגן 8: [עוגן מספר – ימים 25–26 וסוף שבוע 4]: על פקק הנוירופור הקדמי יושב ברבור לבן (2) שמחזיק קרס (5) ומשרוקית (6) כדי לזכור את ימים 25 עד 26! ועל פקק הנוירופור האחורי יושבת סירת מפרש סגולה (4 = סוף שבוע 4; אי סגירה גורמת לספינה ביפידה או אנאנצפליה). לידם המתעמל שמתקפל לצורת C (Embryonic Folding) מכניס את הלב לחזה (Foregut) ואת חבל הטבור והאלנטואיס (Hindgut), וסוגר את הבטן (Midgut). [עוגן מספר – שבועות 6 עד 10]: לולאות אטריות-מעי בורחות זמנית לחבל הטבור ליד משרוקית (6) ומחט עם גלגל (10) — שבועות 6 עד 10 בתהליך תקין של בקע טבורי פיזיולוגי (Physiological Umbilical Herniation).
-איתי: ולסיום בפינה הימנית למטה, בעוגן 9: ניידת המשטרה עם הסירנה השבורה וזנב בת הים (Sirenomelia) מתנגשת בטריילר עם שואב האבק הענק (VAC-TERL = Vacuum Trailer) ומפזרת חלקי חוליות, לב, כליה וגפיים של אסוציאציית VACTERL מפגיעה במזודרם.</div>
-      </details>
     </section>
   </main>
 
   <script>
     const partAData = [
       {
-        num: 1, week: "שבוע 1 (יום 3)", weekClass: "w1", x: 20, y: 18,
+        num: 1, week: "שבוע 1 (יום 3)", weekClass: "w1", x: 10, y: 20,
         symbol: "מורה-פטל סגולה במכבש קומפקטי + אזיקים 3 (Morula + Compaction)",
-        hook: "קשר: Morula ← מורה + Morus (פטל) | Compaction ← מכבש קומפקטי | Number-Shape 3 = אזיקים (יום 3)",
+        hook: "קשר: Morula מהשורש Morus (פטל), Compaction כמכבש קומפקטי, ואזיקי 3 ליום 3 וצמתים הדוקים",
         fact: "ביום 3 להפריה נוצרת המורולה (12–32 בלסטומרים). תאי המורולה עוברים דחיסה (Compaction), שהיא תנאי מקדים להפרדה בין מסת התאים הפנימית (ICM) לטרופובלסט.",
         pearl: "ללא Compaction לא תיווצר מסת תאים פנימית (Embryoblast)."
       },
       {
-        num: 2, week: "שבוע 1 (ימים 4–6)", weekClass: "w1", x: 7, y: 58,
-        symbol: "רקטת בלסטר בועטת בכיפת זכוכית + סירה 4 ומשרוקית 6 (Blastocyst + Hatching)",
-        hook: "קשר: Glass dome = Zona Pellucida | Blast = בלסטר | Number-Shape 4 = סירה, 6 = משרוקית (ימים 4–6)",
+        num: 2, week: "שבוע 1 (ימים 4–6)", weekClass: "w1", x: 11, y: 74,
+        symbol: "רקטת בלסטר בועטת בכיפת זכוכית + סירה 4 ודובדבן 6 (Blastocyst + Hatching)",
+        hook: "קשר: כיפת הזכוכית (Zona Pellucida), רקטת הבלסטר (Blastocyst), סירה 4 ודובדבן 6 לימים 4–6",
         fact: "ביום 4 נוצר חלל נוזלי (Blastocoel) והמורולה הופכת לבלסטוציסט: כדור פנימי (ICM = העובר) ומעטפת חיצונית (Trophoblast = השליה). בימים 4–6 הבלסטוציסט בוקע מכיפת הזכוכית (Hatching) ומתחיל השרשה בסוף שבוע 1.",
-        pearl: "חובה שהבלסטוציסט יבקע מה־Zona Pellucida כדי שיוכל להשתרש באנדומטריום."
+        pearl: "חובה שהבלסטוציסט יבקע מה-Zona Pellucida כדי שיוכל להשתרש באנדומטריום."
       },
       {
-        num: 3, week: "שבוע 2", weekClass: "w2", x: 28, y: 63,
+        num: 3, week: "שבוע 2", weekClass: "w2", x: 31, y: 70,
         symbol: "אתר בנייה סייטו מול תמנון סינכרון (Cyto vs Syncytiotrophoblast)",
-        hook: "קשר: Cyto ← Site (תאים בודדים) | Syncytio ← Sync (מאוחד) | Lacunae ← אגמים | Decidua ← עלים נושרים",
+        hook: "קשר: Site (תאים בודדים), Sync (תמנון מאוחד), Lacunae (אגמים), Decidua (עלי שלכת) ומחסום חבל קטיפה",
         fact: "הטרופובלסט מתמיין לציטוטרופובלסט (תאים בודדים) ולסינציטיוטרופובלסט (שכבה רב-גרעינית פולשנית) הפורץ כלי דם אימהיים ליצירת לקונות דם והופך את האנדומטריום לדסידואה.",
         pearl: "העובר עצמו לעולם אינו נוגע ישירות ברקמת האם; השכבות החוץ-עובריות וירידה מקומית בתאי T ברחם מונעות דחייה חיסונית."
       },
       {
-        num: 4, week: "שבוע 2 (24–48h)", weekClass: "w2", x: 28, y: 18,
+        num: 4, week: "שבוע 2 (24–48h)", weekClass: "w2", x: 31, y: 26,
         symbol: "מציל עם מסכת אריה, כוורת זהב ואלף נושף פאף (hCG + Corpus Luteum + EPF)",
-        hook: "קשר: Lifeguard in lion mask (hCG), Yellow beehive (Corpus Luteum), Golden cushion (Progesterone), Pink crown (Estrogen) | EPF ← Elf-Puff (24-48h)",
+        hook: "קשר: מציל האריה (hCG), כוורת הזהב (Corpus Luteum), כריות זהב (Progesterone), כתרים ורודים (Estrogen) ושעון ברבור (2 ימים ל-EPF)",
         fact: "EPF מופיע 24–48 שעות מההפריה (לא בשימוש קליני). β-hCG מופרש מהסינציטיוטרופובלסט (בדם תחילת שבוע 2, בשתן סוף שבוע 2) ומשמר את הגופיף הצהוב להפרשת פרוגסטרון ואסטרוגן.",
         pearl: "באולטרסאונד: שק הריון בשבוע 3 אמבריולוגי (5 קליני) ודופק עוברי בתחילת שבוע 4 אמבריולוגי (6 קליני)."
       },
       {
-        num: 5, week: "שבוע 2 (ימים 8–14)", weekClass: "w2", x: 47, y: 38,
-        symbol: "אפי באמבטיה מעל היפופוטם על חלמון (Epiblast & Hypoblast)",
-        hook: "קשר: Epi ← אפי מעל | Amnion ← אמבטיה | Hypo ← היפופוטם מתחת | Yolk ← חלמון",
-        fact: "ה־ICM מתמיין לדיסק דו-שכבתי (ימים 8–14): אפיבלסט (מעל, יוצר את השק האמניוטי) והיפובלסט (מתחת, יוצר את שק החלמון והמזודרם החוץ-עוברי). תלויים בגבעול החיבור (Connecting Stalk) בתוך הכוריון (Chorion).",
+        num: 5, week: "שבוע 2 (ימים 8–14)", weekClass: "w2", x: 52, y: 40,
+        symbol: "אפי באמבטיה מעל היפופוטם על חלמון בתוך כורסת כורי (Epiblast & Hypoblast)",
+        hook: "קשר: אפי (Epiblast מעל) באמבטיית Amnion, היפופוטם (Hypoblast מתחת) על בלון חלמון בתוך כורסת כורי (Chorion)",
+        fact: "ה-ICM מתמיין לדיסק דו-שכבתי (ימים 8–14): אפיבלסט (מעל, יוצר את השק האמניוטי) והיפובלסט (מתחת, יוצר את שק החלמון והמזודרם החוץ-עוברי). תלויים בגבעול החיבור בתוך הכוריון.",
         pearl: "בהמשך שבוע 3, האפיבלסט לבדו ייתן את כל 3 שכבות הנבט של העובר."
       },
       {
-        num: 6, week: "שבוע 2 (יום 14)", weekClass: "w2", x: 61, y: 92,
-        symbol: "צלחת מצפן + מחט 1 וסירה 4 + פנדה (Prechordal Plate + Polar Body)",
-        hook: "קשר: Pre-chordal Plate = צלחת לפני המיתר | Number-Shape 1 = מחט, 4 = סירה (יום 14) | Polar Body = Panda",
-        fact: "בסוף שבוע 2 (יום 14) מתעבה אזור בהיפובלסט ליצירת ה־Prechordal Plate, הקובעת את אזור הפה העתידי והציר הקדמי-אחורי ומשמשת כמארגן הראש (Head Organizer).",
+        num: 6, week: "שבוע 2 (יום 14)", weekClass: "w2", x: 51, y: 83,
+        symbol: "צלחת מצפן + מקל 1 ומפית 4 + פנדה (Prechordal Plate + Polar Body)",
+        hook: "קשר: צלחת מצפן הראש (Prechordal Plate), מקל גריסיני 1 + מפית סירה 4 ליום 14, והפנדה (2nd Polar Body) מצביעה לראש",
+        fact: "בסוף שבוע 2 (יום 14) מתעבה אזור בהיפובלסט ליצירת ה-Prechordal Plate, הקובעת את אזור הפה העתידי והציר הקדמי-אחורי ומשמשת כמארגן הראש (Head Organizer).",
         pearl: "מיקום הגופיף הקוטבי השני בשלב שני התאים מנבא היכן יתפתח אזור הראש."
       },
       {
-        num: 7, week: "שבועות 1–2", weekClass: "w2", x: 61, y: 18,
-        symbol: "קטר אקטו-פיקניק בחצוצרה עם ריסי סילה (Ectopic + Cilia)",
-        hook: "קשר: Ectopic ← אקטו-פיקניק (מחוץ למקום) | Cilia ← ריסי סִילָה",
+        num: 7, week: "שבועות 1–2", weekClass: "w2", x: 66, y: 20,
+        symbol: "קטר אקטו-פיקניק בחצוצרה עם ריסי סילה וקשר צלקת (Ectopic + Cilia)",
+        hook: "קשר: קטר אקטו-פיקניק (Ectopic), ריסי סילה קפואים (Cilia), קשר תפר צלקתי ומציל אריה עם מוט שטוח (β-hCG בפלטו)",
         fact: "הריון חוץ-רחמי (לרוב בחצוצרה) נגרם מחסימה אנטומית (מולדת, ניתוח או דלקת), כשל באיתות הרחמי, או פגיעה בתנועת הריסונים (Cilia).",
         pearl: "אבחון: כאב, אולטרסאונד ריק ברחם ורמות β-hCG נמוכות או תקועות בפלטו."
       },
       {
-        num: 8, week: "שבועות 1–2", weekClass: "w2", x: 76, y: 16,
-        symbol: "חפרפרת מנפחת שלפוחיות מים (Hydatidiform Mole)",
-        hook: "קשר: Hydatid ← מים/שלפוחיות | Mole ← חפרפרת",
-        fact: "שגשוג טרופובלסט ללא עובר עם β-hCG במאות אלפים. מולה מלאה: ביצית ריקה + DNA אבהי בלבד (סיכון מוגבר לכוריאוקרצינומה). מולה חלקית: טריפלואידית (69 כרומוזומים), לרוב שפירה.",
+        num: 8, week: "שבועות 1–2", weekClass: "w2", x: 82, y: 18,
+        symbol: "חפרפרת מנפחת שלפוחיות מים ועריסה עם 2 כובעי אבא (Hydatidiform Mole)",
+        hook: "קשר: Hydatid (שלפוחיות מים), Mole (חפרפרת), 2 כובעי אבא בעריסה ריקה (מולה מלאה) מול תג 3 כובעים (מולה חלקית)",
+        fact: "שגשוג טרופובלסט ללא עובר עם β-hCG במאות אלפים. מולה מלאה: ביצית ריקה עם DNA אבהי בלבד (סיכון מוגבר לכוריאוקרצינומה). מולה חלקית: טריפלואידית (69 כרומוזומים), לרוב שפירה.",
         pearl: "חובה לעקוב אחר ירידת β-hCG עד לאפס לפני הריון נוסף."
       },
       {
-        num: 9, week: "שבועות 1–2", weekClass: "w2", x: 74, y: 46,
+        num: 9, week: "שבועות 1–2", weekClass: "w2", x: 76, y: 46,
         symbol: "טווסים תאומים בכורסאות כורי ואמבטיות אמניון (Twins)",
-        hook: "קשר: Twins ← טווסים | Chorion ← כורסאות כּוֹרִי | Amnion ← אמבטיות אמניון",
-        fact: "דיזיגוטיים תמיד DC/DA (2 כוריונים, 2 אמניונים; תורשה אימהית). מונוזיגוטיים (מקריים): פיצול ב־2 תאים/מורולה ← DC/DA; פיצול ב־ICM ← MC/DA (הכי נפוץ); פיצול מאוחר אחרי האמניון ← MC/MA.",
-        pearl: "תאומי MC/MA בסיכון להסתבכות חבל טבור, TTTS ותאומים סיאמיים (חלוקה לא שלמה)."
+        hook: "קשר: טווסים תאומים, כורסאות כורי (Chorion), אמבטיות אמניון (Amnion) וספגטי סבוך ב-MC/MA",
+        fact: "דיזיגוטיים תמיד DC/DA (2 כוריונים, 2 אמניונים; תורשה אימהית). מונוזיגוטיים: פיצול ב-2 תאים/מורולה נותן DC/DA; פיצול ב-ICM נותן MC/DA (הכי נפוץ); פיצול מאוחר אחרי האמניון נותן MC/MA.",
+        pearl: "תאומי MC/MA בסיכון להסתבכות חבל טבור, TTTS ותאומים סיאמיים."
       },
       {
-        num: 10, week: "שבועות 1–2", weekClass: "w2", x: 64, y: 69,
-        symbol: "כרום-זומבי נופל מעגלת Abort (Chromosomal Abortions >50%)",
-        hook: "קשר: Chromosome ← כְּרוּם-זומבי | Abortion ← עגלת Abort",
-        fact: "כ־50% מההריונות מסתיימים בהפלה טבעית מוקדמת כברירה טבעית. מעל 50% מהן נגרמות מהפרעות כרומוזומליות בזיגוטה, והסיבה השנייה היא כשל השרשה.",
+        num: 10, week: "שבועות 1–2", weekClass: "w2", x: 67, y: 74,
+        symbol: "כרום-זומבי נופל מעגלת Abort ועוגה חסרת חצי (Chromosomal Abortions >50%)",
+        hook: "קשר: כרום-זומבי מעצמות X (Chromosome), עגלת Abort, עוגה שיותר מחציה חסר (>50%) ומרצפת סדוקה (כשל השרשה)",
+        fact: "כ-50% מההריונות מסתיימים בהפלה טבעית מוקדמת כברירה טבעית. מעל 50% מהן נגרמות מהפרעות כרומוזומליות בזיגוטה, והסיבה השנייה היא כשל השרשה.",
         pearl: "רוב ההפלות המוקדמות מסננות עוברים עם הפרעות כרומוזומליות קשות."
       },
       {
-        num: 11, week: "שבועות 1–2", weekClass: "w2", x: 79, y: 69,
-        symbol: "שער המניעה עם סמלי הדאטה-בייס (Contraception)",
-        hook: "קשר: General (GnRH), Fisherman (FSH), Lion (LH), Golden cushion (Progesterone), Dumbbell (Testosterone)",
-        fact: "התקן תוך-רחמי (IUD) וגלולת היום שאחרי (מינון פרוגסטרון גבוה) מונעים השתרשות. גלולות משולבות מדכאות GnRH/FSH/LH ומונעות ביוץ. זריקת גבר (פרוגסטרון + טסטוסטרון כל חודשיים) גורמת לאוליגוספרמיה (96% יעילות).",
+        num: 11, week: "שבועות 1–2", weekClass: "w2", x: 87, y: 78,
+        symbol: "שער המניעה עם ענן גשם בוכה (Contraception)",
+        hook: "קשר: גדר T נחושת + כרית זהב (חוסמי השרשה), כלוב גלולות (GnRH/FSH/LH), ומשקולת תחת ענן גשם כחול (דיכאון בזריקת גבר)",
+        fact: "התקן תוך-רחמי (IUD) וגלולת היום שאחרי (פרוגסטרון גבוה) מונעים השתרשות. גלולות משולבות מדכאות GnRH/FSH/LH ומונעות ביוץ. זריקת גבר (פרוגסטרון + טסטוסטרון) גורמת לאוליגוספרמיה (96% יעילות).",
         pearl: "תופעת הלוואי הבולטת של הזריקה ההורמונלית לגבר היא דיכאון."
       }
     ];
 
     const partBData = [
       {
-        num: 1, week: "שבוע 3", weekClass: "w3", x: 16, y: 24,
-        symbol: "כביש עפר פרימיטיבי בבנייה (Primitive Streak + Gastrulation)",
-        hook: "קשר: Primitive Streak ← Primitive Street (כביש עפר בבנייה שעוד לא נסלל)",
+        num: 1, week: "שבוע 3", weekClass: "w3", x: 11, y: 26,
+        symbol: "כביש עפר פרימיטיבי, שלט 3 צירים ושערי וופל (Primitive Streak + Gastrulation)",
+        hook: "קשר: Primitive Street (כביש עפר), אפיבלסט שמתפצל לאנדו/מזודרם, שלט כתר-זנב/גב-בטן/כפפות שמאל-ימין ו-2 שערי וופל דו-שכבתיים",
         fact: "גסטרולציה (שבוע 3): תאי אפיבלסט נודדים דרך הפס הקדמוני (הקובע ציר קרניו-קאודלי, גבי-בטני ושמאל-ימין) ויוצרים אנדודרם ומזודרם, והנותרים הופכים לאקטודרם.",
-        pearl: "העובר תלת-שכבתי מלבד 3 אזורים דו-שכבתיים (שני המנעולים): הממברנה האורופרינגיאלית, הממברנה הקלואקלית ולאורך הנוטוכורד."
+        pearl: "העובר תלת-שכבתי מלבד 3 אזורים דו-שכבתיים: הממברנה האורופרינגיאלית, הממברנה הקלואקלית ולאורך הנוטוכורד."
       },
       {
-        num: 2, week: "שבוע 3", weekClass: "w3", x: 24, y: 25,
-        symbol: "שריון אקטו, צינור עצבי ורכס גל (Ectoderm + Neural Tube + Crest)",
-        hook: "קשר: Ecto ← חיצוני | Tube ← צינור | Crest ← רכס גל",
-        fact: "Ectoderm יוצר Surface Ectoderm (אפידרמיס וחושים: עין, אוזן, אף) ו־Neuroectoderm: הצינור העצבי (CNS: מוח וחוט שדרה) והרכס העצבי (Neural Crest ב־EMT: PNS, שלד ראש-צוואר, מדולת אדרנל, מחיצת לב ומלנוציטים).",
-        pearl: "מלנוציטים שנלכדים בדרמיס במהלך הנדידה יוצרים כתמים מונגוליים."
+        num: 2, week: "שבוע 3", weekClass: "w3", x: 21, y: 31,
+        symbol: "שריון אקטו עם מגן חושים וצינור עצבי (Surface Ectoderm + Neural Tube)",
+        hook: "קשר: Ecto (חיצוני) עם עין, אוזן ואף שמתגלגל לצינור עצבי זוהר (CNS)",
+        fact: "Surface Ectoderm יוצר אפידרמיס וחושים (עין, אוזן, אף), בעוד ה-Neuroectoderm מתגלגל לצינור העצבי (Neural Tube) הבונה את מערכת העצבים המרכזית (CNS: מוח וחוט שדרה).",
+        pearl: "חלקו הקדמי של הצינור העצבי מתרחב למוח והאחורי לחוט השדרה."
       },
       {
-        num: 3, week: "שבוע 3", weekClass: "w3", x: 22, y: 66,
-        symbol: "כורה עם אנדוסקופ במערה פנימית (Embryonic Endoderm)",
-        hook: "קשר: Endo ← פנימי / אנדוסקופ בתוך מערה",
+        num: 3, week: "שבוע 3", weekClass: "w3", x: 31, y: 12,
+        symbol: "פרפרי הרכס העצבי ב-EMT (Neural Crest)",
+        hook: "קשר: פרפרים גולשים משיא הגל (Crest) עם קסדת גולגולת מרושתת (PNS ושלד ראש), מחיצת לב עם כובע אדרנל, ומכחול כתם מונגולי",
+        fact: "תאי Neural Crest עוברים EMT (מודל לגרורות) ונודדים ליצירת PNS, שלד הראש והצוואר, מדולת האדרנל, המחיצה האאורטיקופולמונרית בלב ומלנוציטים.",
+        pearl: "מלנוציטים שנלכדים בדרמיס במהלך הנדידה יוצרים כתמים מונגוליים בגב התחתון."
+      },
+      {
+        num: 4, week: "שבוע 3", weekClass: "w3", x: 10, y: 74,
+        symbol: "תינוק כורה פחם עם אנדוסקופ במערה צהובה (Embryonic Endoderm)",
+        hook: "קשר: תינוק (Embryonic) כורה עם אנדוסקופ במערה פנימית (Endo) ליד קיבה שמנבטה כבד ולבלב, מפוחי ריאות וצעיף פרפר לתירואיד",
         fact: "Embryonic Endoderm יוצר את הציפוי האפיתליאלי של מערכת העיכול (GI), מערכת הנשימה (Respiratory) ושלפוחית השתן, ואת הפרנכימה של הכבד, הלבלב, התירואיד והפאראתירואיד.",
         pearl: "זכרו בשקף 25: אנדודרם = Digestive + Respiratory."
       },
       {
-        num: 4, week: "שבוע 3", weekClass: "w3", x: 35, y: 55,
-        symbol: "תו מוזיקלי על מיתר גיטרה אדום (Notochord + Chordoma)",
-        hook: "קשר: Noto ← תו מוזיקלי (Note) | Chord ← מיתר גיטרה",
-        fact: "הנוטוכורד מתפתח ממזודרם הפרימיטיב נוד, משרה את הלוחית העצבית וקובע את הציר הגרמי. הוא מתנוון בגופי החוליות ונשאר תקין רק כ־Nucleus Pulposus בדיסקים הבין-חולייתיים.",
+        num: 5, week: "שבוע 3", weekClass: "w3", x: 35, y: 50,
+        symbol: "תו על מיתר גיטרה, דיסקיות ג׳לי וקשר כורדומה (Notochord + Chordoma)",
+        hook: "קשר: Noto (תו) על מיתר גיטרה אדום (Chord), דיסקיות ג׳לי שקופות (Nucleus Pulposus) וקשר מיתרים קוצני בחוליה (Chordoma)",
+        fact: "הנוטוכורד מתפתח ממזודרם הפרימיטיב נוד, משרה את הלוחית העצבית וקובע את הציר הגרמי. הוא מתנוון בגופי החוליות ונשאר תקין רק כ-Nucleus Pulposus בדיסקים הבין-חולייתיים.",
         pearl: "שארית נוטוכורד בתוך גוף החוליה גורמת לכורדומה (Chordoma) — גידול ממאיר איטי וחוזר בבסיס הגולגולת או באזור הלומבוסקרלי."
       },
       {
-        num: 5, week: "שבוע 3", weekClass: "w3", x: 50, y: 74,
-        symbol: "קוביות גוף, צינור כליה וכנפי לב (Paraxial, Intermediate, Lateral Mesoderm)",
-        hook: "קשר: Meso ← אמצע | Somite ← גוף | Intermediate ← אמצעי | Lateral ← צדדי",
-        fact: "Paraxial ← סומיטים: דרמטום (דרמיס), מיוטום (שריר משורטט שלדי בלבד), סקלרוטום (עצם וסחוס). Intermediate ← מערכת שתן ומין. Lateral ← מתפצל סביב הצלום התוך-עוברי (פריקרד, פלאורה, פריטונאום) ויוצר לב, כלי דם, שריר חלק ורקמת חיבור.",
+        num: 6, week: "שבוע 3", weekClass: "w3", x: 32, y: 74,
+        symbol: "קוביות סומיט, צינורות כליה וכנפי לב (Paraxial, Intermediate, Lateral Mesoderm)",
+        hook: "קשר: 3 פאות סומיט (עור, קפיץ שריר שלדי בלבד, עצם), צינורות כליה ומין (Intermediate), וכנפיים עם 3 בועות צלום (Lateral)",
+        fact: "Paraxial בונה סומיטים: דרמטום (דרמיס), מיוטום (שריר משורטט שלדי בלבד), סקלרוטום (עצם וסחוס). Intermediate בונה מערכת שתן ומין. Lateral מתפצל סביב הצלום התוך-עוברי (פריקרד, פלאורה, פריטונאום) ויוצר לב, כלי דם, שריר חלק ורקמת חיבור.",
         pearl: "המיוטום יוצר רק שריר שלדי משורטט — לא שריר חלק!"
       },
       {
-        num: 6, week: "שבוע 3", weekClass: "w3", x: 54, y: 24,
-        symbol: "קארטינג מול מראה עם ריסי סילה (Kartagener's Syndrome)",
-        hook: "קשר: Kartagener ← מכונית קארטינג | Cilia ← ריסי סִילָה",
-        fact: "אסימטריית שמאל-ימין (שבוע 3) נקבעת ע״י זרימת ריסונים סביב הפרימיטיב נוד (Nodal, Pitx-2, Shh, Lefty-1). מוטציות גורמות ל־Situs inversus או Dextrocardia.",
-        pearl: "פגם כללי בריסונים גורם לתסמונת קרטגנר: Situs inversus + בעיות נשימה ופוריות."
+        num: 7, week: "שבוע 3", weekClass: "w3", x: 43, y: 24,
+        symbol: "קארטינג מול מראה הפוכה עם ריסי סילה (Kartagener Syndrome)",
+        hook: "קשר: מכונית קארטינג מול מראה (Situs Inversus) עם ריסים קפואים (Cilia), אגזוז משתעל ודגל זרע תקוע",
+        fact: "אסימטריית שמאל-ימין (שבוע 3) נקבעת על ידי זרימת ריסונים סביב הפרימיטיב נוד (Nodal, Pitx-2, Shh, Lefty-1). מוטציות גורמות ל-Situs inversus או Dextrocardia.",
+        pearl: "פגם כללי בריסונים גורם לתסמונת קרטגנר: Situs inversus יחד עם בעיות נשימה ופוריות."
       },
       {
-        num: 7, week: "שבוע 4 (סוף שבוע 4)", weekClass: "w4", x: 73, y: 20,
-        symbol: "מפלצת שיניים ושיער מבור הכביש + סירה סגולה 4 (Teratoma)",
-        hook: "קשר: Teratoma ← Teras (מפלצת ביוונית) | Number-Shape 4 = סירת מפרש סגולה (סוף שבוע 4)",
+        num: 8, week: "שבוע 4 (סוף שבוע 4)", weekClass: "w4", x: 58, y: 26,
+        symbol: "מפלצת שיניים ושיער מבור הכביש + סירה 4 (Sacrococcygeal Teratoma)",
+        hook: "קשר: Teras (מפלצת ביוונית), סירת מפרש 4 (סוף שבוע 4), זר ב-3 צבעי הנבט ותמנון מחוק באיקס (לעולם לא טרופובלסט)",
         fact: "הפרימיטיב סטריק אמור להתנוון ולהיעלם עד סוף שבוע 4. שאריות שלו יוצרות טרטומה (לרוב Sacrococcygeal, שחלה או אשך) המכילה רקמות מכל 3 שכבות הנבט (שיניים, שיער, סחוס), אך לעולם לא טרופובלסט.",
         pearl: "לרוב שפירה (Dermoid cyst), אך גידול שק חלמון (Yolk sac tumor) הוא לרוב ממאיר."
       },
       {
-        num: 8, week: "שבוע 4 (ימים 25–26, שבועות 6–10)", weekClass: "w4", x: 88, y: 39,
-        symbol: "ברבור 2 + קרס 5 + משרוקית 6 + סירה 4 + גלגל 10 (Neuropores + Folding)",
-        hook: "קשר: ברבור 2 + קרס 5/משרוקית 6 (ימים 25–26), סירה 4 (סוף שבוע 4), משרוקית 6 + מחט/גלגל 10 (בקע פיזיולוגי שבועות 6–10)",
-        fact: "הנוירופור הקדמי נסגר בימים 25–26 והאחורי בסוף שבוע 4 (אי-סגירה ← ספינה ביפידה / אנאנצפליה). קיפול אורכי מכניס לב לחזה (Foregut) ואלנטואיס לחבל הטבור (Hindgut); קיפול צדדי סוגר דופן בטן (Midgut).",
-        pearl: "בשבועות 6–10 מתרחש בקע טבורי פיזיולוגי תקין של המעי האמצעי לחבל הטבור עקב צפיפות מהכבד הגדול והכליות הזמניות."
+        num: 9, week: "שבוע 4 (ימים 25–26, סוף שבוע 4)", weekClass: "w4", x: 86, y: 20,
+        symbol: "רוכסן נוירופורים: ברבור 2 + קרס 5 + דובדבן 6 וסירה 4 (Neuropores + NTDs)",
+        hook: "קשר: ברבור 2 + קרס 5 + דובדבן 6 (ימים 25–26) ליד כובע ריק (Anencephaly); סירה 4 ברוכסן התחתון (סוף שבוע 4 / Spina Bifida)",
+        fact: "הנוירופור הקדמי נסגר בימים 25–26 והאחורי בסוף שבוע 4 (אי-סגירה מובילה ל-Spina Bifida או Anencephaly).",
+        pearl: "נטילת חומצה פולית לפני ההריון מקטינה משמעותית מומים בסגירת הצינור העצבי."
       },
       {
-        num: 9, week: "שבוע 4", weekClass: "w4", x: 72, y: 80,
-        symbol: "ניידת סירנה שבורה מתנגשת בטריילר שואב אבק (Sirenomelia + VACTERL)",
-        hook: "קשר: Sirenomelia ← סירנה שבורה | VACTERL ← VAC-TERL (Vacuum Trailer)",
-        fact: "פגמים במזודרם גורמים לאסוציאציית VACTERL (חוליות, פי טבעת, לב, קנה-ושט, כליות, גפיים) ובמקרה קיצוני של דיספלזיה קאודלית לתסמונת בת הים (Sirenomelia): איחוי רגליים, היעדר גניטליה חיצונית ומומי כליות.",
+        num: 10, week: "שבוע 4 (שבועות 6–10)", weekClass: "w4", x: 74, y: 44,
+        symbol: "מתעמל C עם אטריות מעי, דובדבן 6 וחישוק 10 (Folding + Herniation)",
+        hook: "קשר: מתעמל מתקפל ל-C (לב לחזה, גבעול לטבור, בטן סגורה) ואטריות מעי בורחות ליד דובדבן 6 ומקל-חישוק 10 (שבועות 6–10)",
+        fact: "קיפול אורכי מכניס לב לחזה (Foregut) ואלנטואיס לחבל הטבור (Hindgut); קיפול צדדי סוגר דופן בטן (Midgut). בשבועות 6–10 מתרחש בקע טבורי פיזיולוגי תקין של המעי האמצעי לחבל הטבור.",
+        pearl: "הבקע הפיזיולוגי נגרם מצפיפות הכבד הגדול והכליות הזמניות וחוזר מעצמו בשבוע 10."
+      },
+      {
+        num: 11, week: "שבוע 4", weekClass: "w4", x: 56, y: 74,
+        symbol: "ניידת סירנה עם זנב בת ים, פגוש חלק ומימיות ריקות (Sirenomelia)",
+        hook: "קשר: סירנה וזנב בת ים (איחוי רגליים), פגוש חלק (היעדר גניטליה חיצונית) ושתי מימיות שעועית יבשות (מומי כליות)",
+        fact: "דיספלזיה קאודלית קיצונית הגורמת לתסמונת בת הים (Sirenomelia): איחוי רגליים, היעדר גניטליה חיצונית ומומי כליות קשים.",
+        pearl: "ב-Sirenomelia הפגיעה הראשונית היא במזודרם הקאודלי של השבוע ה-4."
+      },
+      {
+        num: 12, week: "שבוע 4", weekClass: "w4", x: 76, y: 80,
+        symbol: "טריילר שואב אבק שואב לבני מזודרם (VACTERL Association)",
+        hook: "קשר: Vacuum Trailer שואב מזודרם עם גריל לב וארובות מוצלבות (C+TE), סולם חוליות וגלגלים לא תואמים (V+L), ומכל כליה דולף ואגזוז סתום (R+A)",
+        fact: "פגמים במזודרם גורמים לאסוציאציית VACTERL: מומי חוליות (V), פי טבעת סתום (A), מומי לב (C), פיסטולה קנה-ושט (TE), מומי כליות (R) ומומי גפיים (L).",
         pearl: "שילוב מומים ממערכות אלו מכוון לפגיעה ראשונית במזודרם."
       }
     ];
@@ -685,9 +548,7 @@
           </div>
         `;
         card.onclick = () => {
-          if (document.body.classList.contains("quiz-mode")) {
-            card.classList.toggle("revealed");
-          }
+          if (document.body.classList.contains("quiz-mode")) card.classList.toggle("revealed");
           focusItem(prefix, item.num, false);
         };
         legend.appendChild(card);
@@ -702,9 +563,7 @@
       if (pin) pin.classList.add("active");
       if (card) {
         card.classList.add("active");
-        if (scrollToCard) {
-          card.scrollIntoView({ behavior: "smooth", block: "center" });
-        }
+        if (scrollToCard) card.scrollIntoView({ behavior: "smooth", block: "center" });
       }
     }
 
@@ -726,9 +585,7 @@
       const active = document.body.classList.toggle("quiz-mode");
       const btn = document.getElementById("quizBtn");
       btn.classList.toggle("active", active);
-      if (!active) {
-        document.querySelectorAll(".card").forEach(c => c.classList.remove("revealed"));
-      }
+      if (!active) document.querySelectorAll(".card").forEach(c => c.classList.remove("revealed"));
     }
 
     function loadLocalAudio(input, audioId) {
@@ -739,24 +596,62 @@
       audio.play().catch(() => {});
     }
 
-    function loadLocalImage(input, imgId, phId) {
-      const file = input.files && input.files[0];
+    function setImageFromFile(file, imgId, phId) {
       if (!file) return;
-      const img = document.getElementById(imgId);
-      const ph = document.getElementById(phId);
-      img.src = URL.createObjectURL(file);
-      img.style.display = "block";
-      if (ph) ph.style.display = "none";
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = document.getElementById(imgId);
+        const ph = document.getElementById(phId);
+        img.src = e.target.result;
+        img.style.display = "block";
+        if (ph) ph.style.display = "none";
+      };
+      reader.readAsDataURL(file);
     }
 
-    function copyScript(event, id, btn) {
-      event.preventDefault();
-      const text = document.getElementById(id).textContent;
-      navigator.clipboard.writeText(text).then(() => {
-        const orig = btn.textContent;
-        btn.textContent = "הועתק!";
-        setTimeout(() => { btn.textContent = orig; }, 1500);
+    function loadLocalImage(input, imgId, phId) {
+      const file = input.files && input.files[0];
+      setImageFromFile(file, imgId, phId);
+    }
+
+    function handleDragOver(e) {
+      e.preventDefault();
+      e.currentTarget.style.outline = "2px dashed #38bdf8";
+    }
+
+    function handleDragLeave(e) {
+      e.currentTarget.style.outline = "none";
+    }
+
+    function handleDrop(e, imgId, phId) {
+      e.preventDefault();
+      e.currentTarget.style.outline = "none";
+      const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (file) setImageFromFile(file, imgId, phId);
+    }
+
+    async function exportStandaloneHtml() {
+      const btn = document.getElementById("exportBtn");
+      const span = btn.querySelector("span");
+      span.textContent = "שומר קובץ אחוד...";
+      const clone = document.documentElement.cloneNode(true);
+      ["imgA", "imgB"].forEach(id => {
+        const live = document.getElementById(id);
+        const target = clone.querySelector("#" + id);
+        if (live && target && live.src && live.src.startsWith("data:")) {
+          target.setAttribute("src", live.src);
+          target.style.display = "block";
+          const ph = clone.querySelector(id === "imgA" ? "#phA" : "#phB");
+          if (ph) ph.style.display = "none";
+        }
       });
+      const blob = new Blob(["<!DOCTYPE html>\n" + clone.outerHTML], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "הרצאה_03_התפתחות_עוברית_שבועות_2_4_עם_תמונות.html";
+      a.click();
+      span.textContent = "נשמר! (כולל תמונות)";
+      setTimeout(() => { span.textContent = "שמור HTML אחוד עם תמונות מוטמעות"; }, 2500);
     }
 
     renderPart(partAData, "stageA", "legendA", "A");
