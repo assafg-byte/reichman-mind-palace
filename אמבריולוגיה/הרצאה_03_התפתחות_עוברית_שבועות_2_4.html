@@ -64,6 +64,42 @@
       color: #e2e8f0;
       margin-top: 10px;
     }
+    .number-guide {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+    .number-guide summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .number-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .num-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.85rem;
+      color: #e2e8f0;
+    }
+    .num-chip strong {
+      color: #38bdf8;
+      font-size: 0.95rem;
+    }
+    .num-example {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
     .controls-bar {
       max-width: 1200px;
       margin: 18px auto 0;
@@ -353,6 +389,24 @@
       <div class="counting-rule">
         <strong>כלל הספירה למבחנים:</strong> הספירה האמבריולוגית נמשכת 38 שבועות מהביוץ/הפריה, בעוד הספירה הקלינית נמשכת 40 שבועות מהווסת האחרונה (<span class="en">LNMP</span>) — תמיד הפרש של שבועיים. שבוע 1 אמבריולוגי מקביל לשבוע 3 קליני; דופק עוברי מופיע בתחילת שבוע 4 אמבריולוגי (שבוע 6 קליני).
       </div>
+      <details class="number-guide">
+        <summary>איך קוראים מספרים בתמונה? מדריך שיטת <span class="en">Number-Shape</span> (0–9)</summary>
+        <div class="number-grid">
+          <div class="num-chip"><strong>0</strong> = גלגל / תא עגול (צורה עגולה)</div>
+          <div class="num-chip"><strong>1</strong> = מחט / מזרק (קו ישר ודק)</div>
+          <div class="num-chip"><strong>2</strong> = ברבור (צוואר מעוקל ובסיס ישר)</div>
+          <div class="num-chip"><strong>3</strong> = אזיקים / לב צדדי (שני חצאים מעוגלים)</div>
+          <div class="num-chip"><strong>4</strong> = סירת מפרש (משולש המפרש והתורן בצורת 4)</div>
+          <div class="num-chip"><strong>5</strong> = קרס (קו עליון, בטן עגולה ווו)</div>
+          <div class="num-chip"><strong>6</strong> = משרוקית (גוף עגול למטה ופייה עולה בצורת 6)</div>
+          <div class="num-chip"><strong>7</strong> = גרזן / צוק (גג ישר וידית אלכסונית)</div>
+          <div class="num-chip"><strong>8</strong> = שעון חול (שני עיגולים זה על זה)</div>
+          <div class="num-chip"><strong>9</strong> = בלון על חוט (עיגול למעלה וחוט יורד)</div>
+        </div>
+        <div class="num-example">
+          <strong>דוגמאות מהאיור:</strong> סירת מפרש (4) + משרוקית (6) = <strong>ימים 4–6</strong> (Hatching והשרשה); מחט (1) + סירה (4) = <strong>יום 14</strong> (Prechordal Plate); ברבור (2) + קרס (5) + משרוקית (6) = <strong>ימים 25–26</strong> (סגירת נוירופור קדמי).
+        </div>
+      </details>
     </div>
   </header>
 
