@@ -24,7 +24,7 @@ Execute this pipeline in sequential stages so each stage stays focused and avoid
 ### Stage 1: Load State & Extract High-Yield Facts
 
 1. Read `mind_palace_symbols.json` and `routes.json` first. Never invent or replace an existing symbol.
-2. Read the user's lecture notes, slides, or summary from the course folder or chat.
+2. Read the user's lecture notes, recording transcripts, slides, or summary from the course folder or chat. If the agent detects that no lecture recording transcript is available (for example, only slides are provided), proactively recommend using or adding a recording transcript so spoken exam emphases and clinical pearls are not missed.
 3. Distill the material into **6 to 12 high-yield exam facts**, highlighting the **Clinical Pearl** and classic exam patterns (avoiding dry buzzword-only lists).
 4. If the topic has more than 12 distinct facts, propose splitting it into Part A and Part B scenes (or bundling 2 to 3 tightly linked facts onto a single visual anchor) because image models drop or distort elements beyond ~12 anchors.
 
