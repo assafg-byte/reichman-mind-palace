@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>הרצאה 4: ייעוץ טרום-הריוני, סקר נשאות ו-PGT | ארמון הזיכרון</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273449;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #a855f7;
+      --pearl-bg: rgba(245, 158, 11, 0.12);
+      --pearl-border: #f59e0b;
+      --pin-bg: #ef4444;
+      --pin-active: #22c55e;
+      --z1: #0ea5e9;
+      --z2: #10b981;
+      --z3: #f97316;
+      --z4: #a855f7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 24px;
+    }
+    .header-inner { max-width: 1200px; margin: 0 auto; }
+    .course-badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    h1 { margin: 0 0 8px 0; font-size: 1.75rem; }
+    .counting-rule {
+      background: rgba(168, 85, 247, 0.12);
+      border-right: 4px solid var(--accent-2);
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: #e2e8f0;
+      margin-top: 10px;
+    }
+    .number-guide {
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-top: 12px;
+      font-size: 0.9rem;
+    }
+    .number-guide summary { cursor: pointer; font-weight: 700; color: var(--accent); }
+    .number-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .num-chip {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.85rem;
+      color: #e2e8f0;
+    }
+    .num-chip strong { color: #38bdf8; font-size: 0.95rem; }
+    .controls-bar {
+      max-width: 1200px;
+      margin: 18px auto 0;
+      padding: 0 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .tabs { display: flex; gap: 10px; flex-wrap: wrap; }
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    .tab-btn.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+    .action-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+    .quiz-toggle {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--pearl-border);
+      padding: 10px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+    .quiz-toggle.active { background: var(--pearl-border); color: #0f172a; }
+    main { max-width: 1200px; margin: 20px auto 60px; padding: 0 24px; }
+    .part-section { display: none; }
+    .part-section.active { display: block; }
+    .media-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+    .audio-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 14px; }
+    audio { flex: 1; min-width: 260px; height: 40px; }
+    .file-label {
+      display: inline-block;
+      background: var(--surface-2);
+      border: 1px dashed var(--border);
+      color: var(--accent);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .file-label input { display: none; }
+    .palace-stage {
+      position: relative;
+      width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0b1120;
+      border: 1px solid var(--border);
+    }
+    .palace-stage img { display: block; width: 100%; height: auto; }
+    .img-placeholder { padding: 48px 20px; text-align: center; color: var(--muted); }
+    .pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(239, 68, 68, 0.9);
+      color: #fff;
+      border: 2px solid #fff;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+      transition: transform 0.15s, background 0.15s, opacity 0.2s;
+      z-index: 5;
+    }
+    .pin:hover, .pin.active { transform: translate(-50%, -50%) scale(1.22); background: var(--pin-active); z-index: 10; }
+    body.hide-pins .pin { opacity: 0; pointer-events: none; }
+    .legend-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+    .card.active { border-color: var(--pin-active); box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.35); }
+    .card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; }
+    .card-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--pin-bg);
+      color: #fff;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .card.active .card-num { background: var(--pin-active); }
+    .week-badge { font-size: 0.78rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; color: #fff; }
+    .z1 { background: var(--z1); }
+    .z2 { background: var(--z2); }
+    .z3 { background: var(--z3); color: #0f172a; }
+    .z4 { background: var(--z4); }
+    .symbol-title { font-weight: 700; font-size: 1.02rem; color: var(--accent); }
+    .hook-note {
+      font-size: 0.86rem;
+      color: #cbd5e1;
+      background: rgba(56, 189, 248, 0.08);
+      padding: 6px 10px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+    .fact-body { font-size: 0.94rem; color: #e2e8f0; transition: filter 0.2s; }
+    .pearl {
+      margin-top: 10px;
+      background: var(--pearl-bg);
+      border-right: 3px solid var(--pearl-border);
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      color: #fde68a;
+    }
+    body.quiz-mode .card:not(.revealed) .fact-body { filter: blur(7px); user-select: none; }
+    body.quiz-mode .card:not(.revealed)::after {
+      content: "לחץ לחשיפת ההסבר והפנינה הקלינית";
+      display: block;
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: var(--pearl-border);
+      font-weight: 600;
+    }
+    .en { direction: ltr; unicode-bidi: isolate; font-weight: 600; color: #bae6fd; }
+    .script-box {
+      margin-top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .script-box summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .copy-btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .script-text {
+      margin-top: 12px;
+      white-space: pre-wrap;
+      font-size: 0.94rem;
+      color: #e2e8f0;
+      background: #0b1120;
+      padding: 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="course-badge">אמבריולוגיה 2026 | ד״ר דנה ברבינג-גולדשטיין | בילינסון + Glossary Unit 4</div>
+      <h1>הרצאה 4: ייעוץ טרום-הריוני, סקר נשאות ו-PGT</h1>
+      <div class="counting-rule">
+        <strong>עיקרון-על למבחנים:</strong> מניעה גנטית מדויקת (<span class="en">CVS</span>, מי שפיר או <span class="en">PGT</span>) מחייבת אבחנה מולקולרית מאומתת במשפחה מראש. סקר נשאות מזהה מחלות <span class="en">AR</span> ו-<span class="en">XL</span> בלבד (אינו שולל <span class="en">AD</span> או מוטציות <span class="en">de novo</span>) ותמיד משאיר סיכון שיורי (<span class="en">Residual Risk</span>).
+      </div>
+      <details class="number-guide">
+        <summary>איך קוראים מספרים בתמונה? מדריך שיטת <span class="en">Number-Shape</span> גמישה</summary>
+        <div class="number-grid">
+          <div class="num-chip"><strong>1</strong> = מזרק / נר / מקל</div>
+          <div class="num-chip"><strong>2</strong> = ברבור / ברווז</div>
+          <div class="num-chip"><strong>3</strong> = קלשון / אזיקים / תלתן</div>
+          <div class="num-chip"><strong>4</strong> = דגל מפרש / כיסא הפוך</div>
+          <div class="num-chip"><strong>5</strong> = קרס / סוסון ים</div>
+          <div class="num-chip"><strong>6</strong> = משרוקית / חדק פיל</div>
+          <div class="num-chip"><strong>8</strong> = שעון חול / משקפיים</div>
+          <div class="num-chip"><strong>0</strong> = גלגל / ביצית עגולה</div>
+        </div>
+      </details>
+    </div>
+  </header>
+
+  <div class="controls-bar">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchPart('partA', this)">חלק א׳: ייעוץ טרום-הריוני וסקר נשאות</button>
+      <button class="tab-btn" onclick="switchPart('partB', this)">חלק ב׳: אבחון טרום-השרשתי (PGT)</button>
+    </div>
+    <div class="action-btns">
+      <button class="quiz-toggle" id="pinsBtn" onclick="togglePins()"><span>הסתר סיכות</span></button>
+      <button class="quiz-toggle" id="quizBtn" onclick="toggleQuiz()"><span>מצב שליפה פעילה (חידון)</span></button>
+    </div>
+  </div>
+
+  <main>
+    <section id="partA" class="part-section active">
+      <div class="media-card">
+        <div class="audio-row">
+          <audio id="audioA" controls src="lec4_partA_podcast.wav"></audio>
+          <label class="file-label">טען פודקאסט חלק א׳ (.wav)<input type="file" accept="audio/*" onchange="loadLocalAudio(this, 'audioA')" /></label>
+          <label class="file-label">טען תמונת חלק א׳<input type="file" accept="image/*" onchange="loadLocalImage(this, 'imgA', 'phA')" /></label>
+        </div>
+        <div class="palace-stage" id="stageA">
+          <img id="imgA" src="lec4_partA.jpg" alt="ארמון הזיכרון הרצאה 4 חלק א׳" onerror="this.style.display='none'; document.getElementById('phA').style.display='block';" />
+          <div id="phA" class="img-placeholder" style="display:none;">לא נמצאה התמונה <code>lec4_partA.jpg</code> באותה תיקייה — לחץ על <strong>טען תמונת חלק א׳</strong> למעלה כדי לבחור את התמונה מהמחשב.</div>
+        </div>
+      </div>
+      <div class="legend-grid" id="legendA"></div>
+      <details class="script-box">
+        <summary>
+          <span>תסריט הפודקאסט המלא – חלק א׳ (ייעוץ טרום-הריוני וסקר נשאות)</span>
+          <button type="button" class="copy-btn" onclick="copyScript(event, 'scriptA', this)">העתק תסריט</button>
+        </summary>
+        <div class="script-text" id="scriptA">מאיה: ברוכים הבאים להרצאה 4 באמבריולוגיה, חלק א׳, עם דוקטור דנה ברבינג-גולדשטיין — ייעוץ טרום-הריוני וסקר נשאות גנטי.
+איתי: נתחיל בעוגן 1: עץ משפחה בן 3 דורות עם עט נובע ענק (Pen = PTEN) שמחבר את כל הנקודות לאבחנה אחת — תסמונת PTEN Hamartoma Tumor Syndrome: סרטן שד ותירואיד, מקרוצפליה, אוטיזם ופפולות עוריות, תחת ייעוץ לא-מכוון והסכמה מדעת.
+מאיה: בעוגן 2: חוזר משרד הבריאות 2/2018 (ברבור 2 ושעון חול 8). זו חובת כל רופא להפנות לייעוץ גנטי כשיש היסטוריה משפחתית (כולל תינוקות שנפטרו והפסקות הריון), סיכון מוגבר לכרומוזומים או דאון (חוזר 25/2013), זוג נשאים, ממצא חריג בהדמיה עוברית או קרבת דם עד בני דודים שניים.
+איתי: בעוגן 3: תורשה מולטיפקטוריאלית ו-PRS — צורת התורשה הנפוצה ביותר, שבה סיכון ההישנות האמפירי תלוי במחלה, קרבה, מספר חולים ומגדר (כמו ASD, DDH ו-Clubfoot). ה-PRS מחשב סיכון יחסי בלבד, והמגבלה הקריטית שלו היא העברה לקויה בין אוכלוסיות שונות.
+מאיה: בעוגן 4: חומצה פולית ומניעת NTDs — הטיפול היחיד שהוכח כמפחית מומים מולדים כמו Spina Bifida ו-Anencephaly. התעלה העצבית נסגרת סביב יום 28. מינון רגיל: 400 מק"ג ליום לפחות חודש לפני ההריון ועד סוף שלושת החודשים הראשונים. בסיכון גבוה (NTD קודם, אנטי-אפילפטיים, סוכרת, BMI מעל 30, אלכוהול או תת-ספיגה): 5 מ"ג ליום יחד עם ויטמין B12.
+איתי: בעוגן 5: תורשה מנדלית — AR עם 25%, AD עם 50%, ו-XL בעיקר בבנים וללא העברה מאב לבן. זכרו את מקרה שקף 13: שני אחים עם מוגבלות שכלית ואוטיזם וסבא מצד האם עם רעד ואטקסיה דמויי פרקינסון (FXTAS) — זו תסמונת ה-X השביר!
+מאיה: בעוגן 6: גבולות סקר הנשאות — בודק AR ו-XL בלבד, אינו מאבחן AD ואינו מונע מוטציות de novo. גם תשובה שלילית משאירה תמיד Residual Risk.
+איתי: בעוגן 7: ארבע המדרגות של ACMG (מדרגה 1 היא CF ו-SMA, מדרגה 2 שכיחות מעל 1 ל-100, מדרגה 3 מעל 1 ל-200 כולל XL, ומדרגה 4 אקסום זוגי) ומהפכת נובמבר 2024 בישראל של סקר נשאות אחיד ומורחב לכלל האוכלוסייה.
+מאיה: בעוגן 8: בדיקה ממוקדת למוטציות מייסדים משאירה סיכון שיורי גבוה יותר, בעוד ריצוף מוריד סיכון שיורי ומתאים לכל המוצאים אך עלול לגלות VUS ופנוטיפים קלים.
+איתי: ובעוגן 9: אי אפשר למנוע לפני שמאבחנים מולקולרית במשפחה. כשהמוטציה ידועה, הזוג בוחר בין אבחון טרום-לידתי פולשני (CVS או מי שפיר) לבין PGT שמחייב IVF גם לזוג פורה.</div>
+      </details>
+    </section>
+
+    <section id="partB" class="part-section">
+      <div class="media-card">
+        <div class="audio-row">
+          <audio id="audioB" controls src="lec4_partB_podcast.wav"></audio>
+          <label class="file-label">טען פודקאסט חלק ב׳ (.wav)<input type="file" accept="audio/*" onchange="loadLocalAudio(this, 'audioB')" /></label>
+          <label class="file-label">טען תמונת חלק ב׳<input type="file" accept="image/*" onchange="loadLocalImage(this, 'imgB', 'phB')" /></label>
+        </div>
+        <div class="palace-stage" id="stageB">
+          <img id="imgB" src="lec4_partB.jpg" alt="ארמון הזיכרון הרצאה 4 חלק ב׳" onerror="this.style.display='none'; document.getElementById('phB').style.display='block';" />
+          <div id="phB" class="img-placeholder" style="display:none;">לא נמצאה התמונה <code>lec4_partB.jpg</code> באותה תיקייה — לחץ על <strong>טען תמונת חלק ב׳</strong> למעלה כדי לבחור את התמונה מהמחשב.</div>
+        </div>
+      </div>
+      <div class="legend-grid" id="legendB"></div>
+      <details class="script-box">
+        <summary>
+          <span>תסריט הפודקאסט המלא – חלק ב׳ (אבחון טרום-השרשתי PGT)</span>
+          <button type="button" class="copy-btn" onclick="copyScript(event, 'scriptB', this)">העתק תסריט</button>
+        </summary>
+        <div class="script-text" id="scriptB">מאיה: ממשיכים לחלק ב׳ של הרצאה 4 — אבחון טרום-השרשתי (PGT).
+איתי: בעוגן 1: סיכויי ההצלחה והמתמטיקה — כ-30% הצלחה לשאיבת ביציות וממוצע של 3 עד 4 מחזורים עד לידת חי. בשילוב שתי מחלות, אחוז העוברים התקינים להחזרה הוא 9/16 (56.25%) ב-AR+AR, 3/8 (37.5%) ב-AR+AD, ורק 1/4 (25%) ב-AD+AD.
+מאיה: בעוגן 2: סוגי ה-PGT — PGT-M למונוגני, PGT-SR לשחלופים מבניים, PGT-A לאנאופלואידיה, והאיסור המפורש של ה-ESHG על PGT-P (פוליגני) שנחשב בלתי מוכח ובלתי אתי.
+איתי: בעוגן 3: שלוש שיטות הביופסיה עם סמלי המאגר הקבועים שלנו — גופיף קוטבי (דוב הפנדה, DNA אימהי בלבד ולא פולשני לעובר), בלסטומר ביום 3 (המורה-פטל, תא בודד עם מעט DNA ומוזאיקה גבוהה), וטרופקטודרם ביום 5–6 (5 עד 10 תאים חיצוניים בלי לגעת ב-ICM — השיטה המועדפת, דורשת הקפאה מהירה).
+מאיה: בעוגן 4: תופעת Allele Drop-Out (ADO) — כשל בהגברת אלל אחד בכמות DNA זעירה שגורם להטרוזיגוט להיראות כהומוזיגוט ולטעות אבחנתית. מתגברים על זה בעזרת סמנים פולימורפיים צמודים.
+איתי: בעוגן 5: STR הם חזרות לא-מקודדות של 2 עד 6 בסיסים לבדיקת תאחיזה עקיפה, ו-SNP (מעל 1% באוכלוסייה כל 100 עד 300 בסיסים) מאפשרים Karyomapping לבניית הפלוטיפ שלם.
+מאיה: בעוגן 6: מקרים מיוחדים — Exclusion Testing במחלת הנטינגטון ששוללת את הכרומוזום של הסב החולה בלי לחשוף את הסטטוס של ההורה (50%), ו-Fragile X שבו אי אפשר למדוד אורך חזרות בתא בודד ולכן עוקבים אחר אלל הפרה-מוטציה (מעל 100 חזרות באם = כ-98% סיכון להתרחבות מלאה).
+איתי: בעוגן 7: PGT-SR לטרנסלוקציות רציפרוקליות ורוברטסוניות (כמו rob(14;21)) באמצעות FISH, CMA או NGS — בגלל סיכון טעות של כ-3% מומלץ לאמת בדיקור מי שפיר.
+מאיה: בעוגן 8: PGT-A ומוזאיקה — לפי ASRM 2024 ו-Cochrane אין המלצה גורפת לכל IVF (אולי תועלת בגיל אימהי מתקדם עם רזרבה טובה). המוזאיקה צונחת מ-73% ביום 3 ל-2 עד 50% בבלסטוציסט ועד פחות מ-0.2% ביילוד בזכות תיקון עצמי ואי-התאמה בין TE ל-ICM. מוזאיקות ברמה נמוכה (<50%) וסגמנטליות מראות 47.5% השרשה ו-45% לידת חי, ומומלץ לשקול מי שפיר.
+איתי: ובעוגן 9: סיבוכים — ב-IVF/ICSI יש שיעור גבוה יותר של שליה נעוצה, דימום אחרי לידה, משקל לידה נמוך, פגות ומומים מולדים (וב-ICSI מעט יותר חריגות כרומוזומליות והפלות). PGT אינו מוסיף מומים ביילוד מעבר ל-IVF, אך קשור לעלייה בהפרעות יתר לחץ דם בהריון (RR 1.30) וכ-5% נזק לעובר מהביופסיה וההקפאה.</div>
+      </details>
+    </section>
+  </main>
+
+  <script>
+    const partAData = [
+      {
+        num: 1, week: "ייעוץ גנטי", weekClass: "z1", x: 14, y: 24,
+        symbol: "עץ 3 דורות ועט PTEN (3-Gen Pedigree + PTEN)",
+        hook: "קשר: Pen (עט) מתחרז עם PTEN ומחבר את כל התסמינים לאטיולוגיה אחת על עץ של 3 דורות",
+        fact: "בייעוץ טרום-הריוני בונים עץ משפחה בן 3 דורות כדי לחבר ממצאים שנראים נפרדים לאטיולוגיה גנטית אחת (כמו PTEN Hamartoma Tumor Syndrome: סרטן שד, תירואיד, מקרוצפליה, אוטיזם ופפולות). הייעוץ מבוסס על הסכמה מדעת ועיקרון אי-הכוונה (Nondirective).",
+        pearl: "זיהוי הסינדרום מאפשר גם מעקב אונקולוגי מציל חיים למשפחה וגם מניעה בהריון הבא."
+      },
+      {
+        num: 2, week: "חוזר 2/2018", weekClass: "z1", x: 35, y: 20,
+        symbol: "חוזר משרד הבריאות 2/2018 (MOH Circular)",
+        hook: "קשר: ברבור (2) ושעון חול (8) לזכירת חוזר 2/2018 על חובת ההפניה של כל רופא",
+        fact: "חובת כל רופא להפנות לייעוץ גנטי בהיסטוריה משפחתית (כולל תינוקות שנפטרו והפסקות הריון), סיכון מוגבר לכרומוזומים או דאון (חוזר 25/2013), זוג נשאים, ממצא חריג בהדמיה עוברית או קרבת דם (בני דודים שניים ומעלה).",
+        pearl: "גם רופא משפחה או נשים מחויב לברר היסטוריה משפחתית ולא לחכות לגנטיקאי."
+      },
+      {
+        num: 3, week: "מולטיפקטוריאלי", weekClass: "z2", x: 58, y: 22,
+        symbol: "תורשה מולטיפקטוריאלית ו-PRS",
+        hook: "קשר: רשת גורמים מרובים ומד סיכון יחסי שמאבד כיול באוכלוסיות אחרות",
+        fact: "צורת התורשה הנפוצה ביותר. סיכון ההישנות האמפירי תלוי במחלה, דרגת הקרבה, מספר החולים והמגדר (למשל ASD, DDH, Clubfoot). ציון סיכון פוליגני (PRS) משלב SNPs לסיכון יחסי בלבד.",
+        pearl: "המגבלה הגדולה של PRS היא העברה לקויה (poor transferability) בין אוכלוסיות ממוצא שונה."
+      },
+      {
+        num: 4, week: "חומצה פולית", weekClass: "z2", x: 82, y: 22,
+        symbol: "עלה ירוק (Folic Acid) ויום 28 (NTDs)",
+        hook: "קשר: Folium בלטינית = עלה; ברבור (2) ושעון חול (8) לסגירת התעלה העצבית ביום 28",
+        fact: "הטיפול היחיד שהוכח כמפחית מומים מולדים (Spina Bifida פתוחה ו-Anencephaly). מינון רגיל: 400 מק״ג ליום (0.4 מ״ג) לפחות חודש לפני ההריון ובשלושת החודשים הראשונים. בסיכון גבוה (NTD קודם, אנטי-אפילפטיים, סוכרת, BMI מעל 30, אלכוהול, תת-ספיגה): 5 מ״ג ליום + ויטמין B12.",
+        pearl: "מאחר שהתעלה העצבית נסגרת כבר סביב יום 28, התחלת נטילה רק אחרי גילוי ההריון היא לרוב מאוחרת מדי."
+      },
+      {
+        num: 5, week: "תורשה מנדלית", weekClass: "z3", x: 18, y: 68,
+        symbol: "תורשה מנדלית + מקרה Fragile X",
+        hook: "קשר: X שביר עם סבא רועד (FXTAS) ושני נכדים — תורשה אחוזה ב-X ללא העברה מאב לבן",
+        fact: "AR = 25%, AD = 50%, ו-XL פוגע בעיקר בבנים ללא העברה מאב לבן. מקרה שקף 13: שני אחים עם מוגבלות שכלית ואוטיזם וסבא מצד האם עם רעד ואטקסיה דמויי פרקינסון (FXTAS) מכוונים לתסמונת ה-X השביר.",
+        pearl: "רעד/פרקינסוניזם אצל סב מצד האם (FXTAS) הוא רמז קלאסי לנשאות פרה-מוטציה ב-FMR1."
+      },
+      {
+        num: 6, week: "סקר נשאות", weekClass: "z3", x: 38, y: 68,
+        symbol: "מסננת סקר נשאות ו-Residual Risk",
+        hook: "קשר: מסננת שעוצרת רק AR ו-XL ומעבירה דרכה AD ו-de novo, עם שארית סיכון (Residual)",
+        fact: "סקר נשאות מזהה מחלות AR ו-XL בלבד. הוא אינו מאבחן מחלות AD ואינו מונע מוטציות de novo. גם לאחר תוצאה שלילית תמיד נותר סיכון שיורי (Residual Risk).",
+        pearl: "תוצאה שלילית בסקר נשאות מורידה מאוד את הסיכון אך לעולם אינה שווה לאפס."
+      },
+      {
+        num: 7, week: "ACMG + 11/2024", weekClass: "z4", x: 58, y: 68,
+        symbol: "4 מדרגות ACMG ומהפכת נובמבר 2024 בישראל",
+        hook: "קשר: 4 מדרגות שכיחות (Tier 1–4) ומפת ישראל עם תאריך 11/2024 לסקר האחיד המורחב",
+        fact: "Tier 1 (CF, SMA וסיכון ספציפי), Tier 2 (שכיחות מעל 1/100), Tier 3 (מעל 1/200 + XL; ב-ACMG: 97 AR ו-16 XL), Tier 4 (מתחת ל-1/200, אקסום זוגי). בנובמבר 2024 הושק בישראל סקר נשאות אחיד ומורחב לכלל האוכלוסייה.",
+        pearl: "הסקר האחיד מנובמבר 2024 מבטל את התלות ההיסטורית במוצא העדתי המדווח."
+      },
+      {
+        num: 8, week: "ממוקד מול ריצוף", weekClass: "z4", x: 76, y: 68,
+        symbol: "מטרה ממוקדת מול סורק ריצוף (Targeted vs Sequencing)",
+        hook: "קשר: קליעה למטרה (מוטציות ידועות בלבד) מול סורק ספר שלם שמוצא גם סימני שאלה (VUS)",
+        fact: "בדיקה ממוקדת למוטציות מייסדים מזהה וריאנטים ידועים בלבד ולכן משאירה סיכון שיורי גבוה יותר. ריצוף (Sequencing) הוא פאן-אתני ומקטין סיכון שיורי, אך עלול לגלות VUS ופנוטיפים קלים.",
+        pearl: "גילוי VUS עלול לייצר חרדה ודילמות ייעוציות ללא ודאות קלינית."
+      },
+      {
+        num: 9, week: "דרכי מניעה", weekClass: "z4", x: 90, y: 68,
+        symbol: "מפתח מולקולרי לפני CVS, מי שפיר או PGT",
+        hook: "קשר: אי אפשר לפתוח אף דלת מניעה לפני שמאבחנים את הבסיס המולקולרי במשפחה",
+        fact: "חובה לזהות קודם את המוטציה במשפחה. לאחר מכן ניתן לבחור בין אבחון טרום-לידתי פולשני (CVS או דיקור מי שפיר) לבין PGT, הדורש טיפולי IVF גם בזוג פורה.",
+        pearl: "ללא אבחון מולקולרי מקדים של בן המשפחה החולה או הנשאים, לא ניתן לבצע PGT-M."
+      }
+    ];
+
+    const partBData = [
+      {
+        num: 1, week: "שיעורי הצלחה", weekClass: "z1", x: 14, y: 24,
+        symbol: "30% לשאיבה, 3–4 מחזורים ושברי ההחזרה",
+        hook: "קשר: קלשון (3) ומפרש (4) ל-3–4 מחזורים, ושלושה שברי זכייה (9/16, 3/8, 1/4)",
+        fact: "סיכוי ההצלחה ב-PGT הוא כ-30% לשאיבת ביציות ונדרשים בממוצע 3–4 מחזורים עד ללידת תינוק. שיעור העוברים המתאימים להחזרה בשילוב שתי מחלות: AR+AR = 9/16 (56.25%), AR+AD = 3/8 (37.5%), AD+AD = 1/4 (25%).",
+        pearl: "חשוב לתאם ציפיות עם הזוג מראש לגבי מספר המחזורים הנדרש."
+      },
+      {
+        num: 2, week: "סוגי PGT", weekClass: "z1", x: 35, y: 22,
+        symbol: "PGT-M, PGT-SR, PGT-A ואיסור PGT-P",
+        hook: "קשר: שלט עצור של ESHG על PGT-P (פוליגני) לצד שלושת הסוגים המאושרים",
+        fact: "PGT-M למחלות מונוגניות, PGT-SR לשחלופים כרומוזומליים מבניים, PGT-A לאנאופלואידיה. PGT-P (פוליגני) מוגדר על ידי ה-ESHG כבלתי מוכח ובלתי אתי.",
+        pearl: "ה-ESHG מתנגד לשימוש קליני ב-PGT-P בשל ערך ניבוי נמוך ובעיות אתיות."
+      },
+      {
+        num: 3, week: "3 שיטות ביופסיה", weekClass: "z2", x: 58, y: 22,
+        symbol: "פנדה (Polar Body), מורה-פטל (יום 3) ובלסטוציסט (יום 5–6)",
+        hook: "קשר: שימוש חוזר בסמלי המאגר — Panda (DNA אימהי בלבד), Mulberry (תא בודד יום 3), Blastocyst (5–10 תאי TE יום 5–6)",
+        fact: "גופיף קוטבי: לא פולשני לעובר אך בודק DNA אימהי בלבד. בלסטומר (יום 3): תא בודד, מעט DNA, מוזאיקה ופגיעה גבוהות יותר. טרופקטודרם (יום 5–6): 5–10 תאים חיצוניים בלי לגעת ב-ICM — השיטה המועדפת, דורשת ויטריפיקציה.",
+        pearl: "ביופסיית טרופקטודרם ביום 5–6 היא הסטנדרט המודרני בזכות כמות DNA גדולה יותר ופחות נזק לעובר."
+      },
+      {
+        num: 4, week: "כשל הגברה (ADO)", weekClass: "z2", x: 82, y: 22,
+        symbol: "אלל נופל — Allele Drop-Out (ADO)",
+        hook: "קשר: Drop-Out = אלל אחד שנופל מההגברה והופך הטרוזיגוט להומוזיגוט מטעה",
+        fact: "בכמות DNA זעירה עלול אחד האללים לא לעבור הגברה ב-PCR, כך שעובר הטרוזיגוט נראה כהומוזיגוט ונוצרת טעות אבחנתית. הפתרון הוא שילוב סמנים פולימורפיים צמודים (תאחיזה).",
+        pearl: "שימוש בבדיקה ישירה יחד עם בדיקת תאחיזה עקיפה מקטין דרמטית טעויות ADO."
+      },
+      {
+        num: 5, week: "STR ו-Karyomapping", weekClass: "z3", x: 16, y: 68,
+        symbol: "שרשרת STR ומפת Karyomapping",
+        hook: "קשר: STR = חזרות קצרות (2–6 בסיסים) לתאחיזה; Karyomapping = מפת הפלוטיפ מבוססת SNPs",
+        fact: "STR הן חזרות רצף לא-מקודדות באורך 2–6 בסיסים המשמשות לבדיקת תאחיזה עקיפה. SNP (שכיחות מעל 1%, כל 100–300 בסיסים) מאפשרים Karyomapping לבניית הפלוטיפ שלם של העובר.",
+        pearl: "Karyomapping מקצר את זמן ההכנה המקדימה לזוגות כי הוא אוניברסלי לגנום."
+      },
+      {
+        num: 6, week: "מקרים מיוחדים", weekClass: "z3", x: 38, y: 68,
+        symbol: "Exclusion Testing (הנטינגטון) ו-Fragile X",
+        hook: "קשר: מסך מסתיר סטטוס הורה בהנטינגטון (50%), ושרשרת ארוכה ב-Fragile X (>100 חזרות = ~98%)",
+        fact: "ב-Exclusion Testing להנטינגטון שוללים את הכרומוזום של הסב החולה בלי לחשוף אם ההורה עצמו נשא (סיכון 50%). ב-Fragile X לא ניתן למדוד אורך חזרות בתא בודד ולכן עוקבים אחר אלל הפרה-מוטציה; מעל 100 חזרות באם מעניק כ-98% סיכון להתרחבות מלאה.",
+        pearl: "Exclusion Testing שומר על זכותו של ההורה 'לא לדעת' את הסטטוס שלו במחלה חשוכת מרפא."
+      },
+      {
+        num: 7, week: "PGT-SR ומי שפיר", weekClass: "z4", x: 58, y: 68,
+        symbol: "שחלוף מבני rob(14;21) ודיקור מי שפיר",
+        hook: "קשר: קלשון (3) לסיכון טעות של ~3% המחייב אישור במי שפיר",
+        fact: "PGT-SR לטרנסלוקציות רציפרוקליות ורוברטסוניות (כמו rob(14;21)) מבוצע ב-FISH, CMA או NGS. קיים סיכון טעות של כ-3% ולכן מומלץ לאמת באמצעות דיקור מי שפיר.",
+        pearl: "PGT אינו מבטל את ההמלצה לאימות פולשני בהריון (מי שפיר)."
+      },
+      {
+        num: 8, week: "PGT-A ומוזאיקה", weekClass: "z4", x: 76, y: 68,
+        symbol: "פסיפס מוזאיקה שמתכווץ מ-73% ל-<0.2%",
+        hook: "קשר: פסיפס שנעלם בהדרגה (73% יום 3, 2–50% בלסטוציסט, <0.2% יילוד) בזכות תיקון עצמי",
+        fact: "לפי ASRM 2024 ו-Cochrane אין המלצה גורפת ל-PGT-A בכל IVF (עשוי לעזור בגיל אימהי מתקדם עם רזרבה טובה). מוזאיקה נמוכה (<50%) וסגמנטלית מראות 47.5% השרשה ו-45.0% לידת חי; מומלץ לשקול מי שפיר (סיכון ל-UPD או שינוי מבני).",
+        pearl: "תיקון עצמי ואי-התאמה בין TE ל-ICM מסבירים מדוע עוברים מוזאיקיים רבים מובילים לתינוק בריא."
+      },
+      {
+        num: 9, week: "סיבוכי IVF ו-PGT", weekClass: "z4", x: 90, y: 68,
+        symbol: "מד לחץ דם RR 1.30 ונזק ביופסיה ~5%",
+        hook: "קשר: קרס (5) לכ-5% נזק לעובר בביופסיה/הקפאה, ומד לחץ דם ליתר לחץ דם הריוני (RR 1.30)",
+        fact: "IVF/ICSI לעומת הריון ספונטני כרוכים בעלייה בשליה נעוצה, PPH, משקל לידה נמוך, פגות ומומים מולדים (וב-ICSI מעט יותר חריגות כרומוזומליות והפלות). PGT אינו מעלה מומים ביילוד מעבר ל-IVF, אך מעלה הפרעות יתר לחץ דם בהריון (RR 1.30, 95% CI 1.08–1.57) וגורם לכ-5% נזק לעובר.",
+        pearl: "הסיכון הנוסף המובהק של PGT מעבר ל-IVF הוא אימהי (יתר לחץ דם הריוני) ולא עלייה במומים מולדים."
+      }
+    ];
+
+    function renderPart(data, stageId, legendId, prefix) {
+      const stage = document.getElementById(stageId);
+      const legend = document.getElementById(legendId);
+      data.forEach(item => {
+        const pin = document.createElement("button");
+        pin.className = "pin";
+        pin.id = `${prefix}-pin-${item.num}`;
+        pin.style.left = item.x + "%";
+        pin.style.top = item.y + "%";
+        pin.textContent = item.num;
+        pin.title = `${item.week}: ${item.symbol}`;
+        pin.onclick = () => focusItem(prefix, item.num, true);
+        stage.appendChild(pin);
+
+        const card = document.createElement("div");
+        card.className = "card";
+        card.id = `${prefix}-card-${item.num}`;
+        card.innerHTML = `
+          <div class="card-header">
+            <span class="card-num">${item.num}</span>
+            <span class="week-badge ${item.weekClass}">${item.week}</span>
+            <span class="symbol-title">${item.symbol}</span>
+          </div>
+          <div class="hook-note">${item.hook}</div>
+          <div class="fact-body">
+            <div>${item.fact}</div>
+            <div class="pearl"><strong>Clinical Pearl:</strong> ${item.pearl}</div>
+          </div>
+        `;
+        card.onclick = () => {
+          if (document.body.classList.contains("quiz-mode")) card.classList.toggle("revealed");
+          focusItem(prefix, item.num, false);
+        };
+        legend.appendChild(card);
+      });
+    }
+
+    function focusItem(prefix, num, scrollToCard) {
+      document.querySelectorAll(`[id^="${prefix}-pin-"]`).forEach(el => el.classList.remove("active"));
+      document.querySelectorAll(`[id^="${prefix}-card-"]`).forEach(el => el.classList.remove("active"));
+      const pin = document.getElementById(`${prefix}-pin-${num}`);
+      const card = document.getElementById(`${prefix}-card-${num}`);
+      if (pin) pin.classList.add("active");
+      if (card) {
+        card.classList.add("active");
+        if (scrollToCard) card.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
+    function switchPart(partId, btn) {
+      document.querySelectorAll(".part-section").forEach(s => s.classList.remove("active"));
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(partId).classList.add("active");
+      btn.classList.add("active");
+    }
+
+    function togglePins() {
+      const hidden = document.body.classList.toggle("hide-pins");
+      const btn = document.getElementById("pinsBtn");
+      btn.classList.toggle("active", hidden);
+      btn.querySelector("span").textContent = hidden ? "הצג סיכות" : "הסתר סיכות";
+    }
+
+    function toggleQuiz() {
+      const active = document.body.classList.toggle("quiz-mode");
+      const btn = document.getElementById("quizBtn");
+      btn.classList.toggle("active", active);
+      if (!active) document.querySelectorAll(".card").forEach(c => c.classList.remove("revealed"));
+    }
+
+    function loadLocalAudio(input, audioId) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const audio = document.getElementById(audioId);
+      audio.src = URL.createObjectURL(file);
+      audio.play().catch(() => {});
+    }
+
+    function loadLocalImage(input, imgId, phId) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const img = document.getElementById(imgId);
+      const ph = document.getElementById(phId);
+      img.src = URL.createObjectURL(file);
+      img.style.display = "block";
+      if (ph) ph.style.display = "none";
+    }
+
+    function copyScript(event, id, btn) {
+      event.preventDefault();
+      const text = document.getElementById(id).textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const orig = btn.textContent;
+        btn.textContent = "הועתק!";
+        setTimeout(() => { btn.textContent = orig; }, 1500);
+      });
+    }
+
+    renderPart(partAData, "stageA", "legendA", "A");
+    renderPart(partBData, "stageB", "legendB", "B");
+  </script>
+</body>
+</html>
