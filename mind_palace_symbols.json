@@ -1,173 +1,304 @@
 {
-  "_comment": "Recurring Mind Palace Symbol Lexicon. Keep base_symbol consistent across all courses and adapt only state/action.",
-  "symbols": [
-    {
-      "concept": "RET proto-oncogene",
-      "base_symbol": "rat",
+  "version": "1.1",
+  "description": "Unified persistent symbol dictionary for Generative AI Mind Palaces across medical school courses. Every recurring concept reuses its assigned base_symbol.",
+  "symbols": {
+    "polar_body": {
+      "concept": "Polar Body",
+      "base_symbol": "Panda",
+      "hebrew": "דוב פנדה",
+      "english_prompt_token": "cute black-and-white panda bear",
+      "states": {
+        "first_polar_body": "panda sitting squeezed between glass dome and egg",
+        "degenerating": "sleeping panda",
+        "dividing": "panda splitting into two",
+        "second_polar_body": "second tiny panda popping out next to the first panda under the glass dome",
+        "head_predictor": "tiny panda pointing toward the 14d prechordal plate head organizer"
+      },
+      "courses": ["אמבריולוגיה"]
+    },
+    "fsh": {
+      "concept": "FSH (Follicle Stimulating Hormone)",
+      "base_symbol": "Fishing rod / Fisherman",
+      "hebrew": "חכה / דייג",
+      "english_prompt_token": "fishing rod with glowing hook",
+      "courses": ["אמבריולוגיה"]
+    },
+    "lh": {
+      "concept": "LH (Luteinizing Hormone)",
+      "base_symbol": "Lion",
+      "hebrew": "אריה",
+      "english_prompt_token": "fierce golden lion",
+      "courses": ["אמבריולוגיה"]
+    },
+    "gnrh": {
+      "concept": "GnRH",
+      "base_symbol": "General",
+      "hebrew": "גנרל",
+      "english_prompt_token": "military general with walkie-talkie pulsing commands",
+      "courses": ["אמבריולוגיה"]
+    },
+    "testosterone": {
+      "concept": "Testosterone / Androgens",
+      "base_symbol": "Dumbbell",
+      "hebrew": "משקולת כוח",
+      "english_prompt_token": "heavy silver iron dumbbell",
+      "courses": ["אמבריולוגיה"]
+    },
+    "estrogen": {
+      "concept": "Estrogen / Estradiol",
+      "base_symbol": "Pink emerald crown",
+      "hebrew": "כתר אבן חן ורוד",
+      "english_prompt_token": "sparkling pink jewel crown",
+      "courses": ["אמבריולוגיה"]
+    },
+    "sertoli_granulosa": {
+      "concept": "Sertoli cell (male) / Granulosa cell (female)",
+      "base_symbol": "Nanny / Nursemaid",
+      "hebrew": "אומנת תומכת",
+      "english_prompt_token": "caring cartoon nanny in teal apron",
+      "courses": ["אמבריולוגיה"]
+    },
+    "leydig_theca": {
+      "concept": "Leydig cell (male) / Theca cell (female)",
+      "base_symbol": "Blacksmith",
+      "hebrew": "נפח",
+      "english_prompt_token": "muscular blacksmith in pinkish-red leather apron at an anvil",
+      "courses": ["אמבריולוגיה"]
+    },
+    "amh": {
+      "concept": "AMH (Anti-Müllerian Hormone)",
+      "base_symbol": "Stop sign",
+      "hebrew": "תמרור עצור",
+      "english_prompt_token": "red octagonal STOP sign",
+      "courses": ["אמבריולוגיה"]
+    },
+    "inhibin_b": {
+      "concept": "Inhibin B",
+      "base_symbol": "Brake pedal",
+      "hebrew": "דוושת בלם",
+      "english_prompt_token": "metal car brake pedal",
+      "courses": ["אמבריולוגיה"]
+    },
+    "zona_pellucida": {
+      "concept": "Zona pellucida",
+      "base_symbol": "Glass dome",
+      "hebrew": "כיפת זכוכית שקופה",
+      "english_prompt_token": "transparent glowing glass dome shell",
+      "states": {
+        "hatching": "cracking glass dome kicked open by blastocyst baby"
+      },
+      "courses": ["אמבריולוגיה"]
+    },
+    "progesterone": {
+      "concept": "Progesterone",
+      "base_symbol": "Golden plush cushion",
+      "hebrew": "כרית זהב מרופדת",
+      "english_prompt_token": "plush golden yellow velvet cushion pillow",
+      "courses": ["אמבריולוגיה"]
+    },
+    "corpus_luteum": {
+      "concept": "Corpus Luteum",
+      "base_symbol": "Yellow honeybee hive",
+      "hebrew": "כוורת זהב צהובה",
+      "english_prompt_token": "glowing golden yellow beehive workshop",
+      "states": {
+        "active": "golden beehive overflowing with plush cushions and pink crowns",
+        "hemorrhagic": "over-pressurized red-blood-filled golden beehive bursting into a pelvic basin"
+      },
+      "courses": ["אמבריולוגיה"]
+    },
+    "hcg": {
+      "concept": "hCG (Human Chorionic Gonadotropin)",
+      "base_symbol": "Lifeguard in a lion mask",
+      "hebrew": "מציל עם מסכת אריה",
+      "english_prompt_token": "cartoon lifeguard wearing a golden lion mask holding a red-and-white lifebuoy",
+      "states": {
+        "normal_pregnancy": "throwing lifebuoy to golden beehive",
+        "hydatidiform_mole": "rocketing skyward from over-proliferating trophoblast"
+      },
+      "courses": ["אמבריולוגיה"]
+    },
+    "prostaglandins": {
+      "concept": "Prostaglandins",
+      "base_symbol": "Squeezing metal clamps",
+      "hebrew": "מלחציים מתכווצות",
+      "english_prompt_token": "heavy red metal squeezing clamps",
+      "courses": ["אמבריולוגיה"]
+    },
+    "capacitation": {
+      "concept": "Capacitation",
+      "base_symbol": "Cap-off racing helmet",
+      "hebrew": "הסרת כובע וקסדת מרוץ",
+      "english_prompt_token": "sperm racer tossing off a heavy cap to reveal a sleek glowing racing helmet",
+      "courses": ["אמבריולוגיה"]
+    },
+    "acrosome_reaction": {
+      "concept": "Acrosome Reaction",
+      "base_symbol": "Acid-drill tip",
+      "hebrew": "מקדחת חומצה",
+      "english_prompt_token": "glowing green acid-drill tip bursting from the front of the sperm helmet",
+      "courses": ["אמבריולוגיה"]
+    },
+    "calcium_surge": {
+      "concept": "Intracellular Ca2+ Surge",
+      "base_symbol": "Glowing milk-lightning bolt",
+      "hebrew": "ברק סידן / גל חלב",
+      "english_prompt_token": "bright white glowing milk-lightning wave surging inside the egg",
+      "courses": ["אמבריולוגיה"]
+    },
+    "cortical_reaction": {
+      "concept": "Cortical Reaction (Polyspermy Block)",
+      "base_symbol": "Heavy iron padlock",
+      "hebrew": "מנעול אבטחה כבד",
+      "english_prompt_token": "heavy iron security padlock slamming shut on the glass dome",
+      "courses": ["אמבריולוגיה"]
+    },
+    "rete_testis": {
+      "concept": "Rete Testis",
+      "base_symbol": "Rat / mouse maze race track",
+      "hebrew": "מסלול מרוץ עכברים",
+      "english_prompt_token": "branching wooden mouse-maze race track with tiny cute cartoon rats running through",
+      "courses": ["אמבריולוגיה"]
+    },
+    "morula": {
+      "concept": "Morula / Compaction",
+      "base_symbol": "Mulberry teacher in compact press",
+      "hebrew": "מורה-פטל סגולה במכבש קומפקטי",
+      "mnemonic_type": "phonetic_etymology",
+      "courses": ["אמבריולוגיה"]
+    },
+    "blastocyst": {
+      "concept": "Blastocyst / Hatching",
+      "base_symbol": "Rocket-blaster baby",
+      "hebrew": "רקטת בלסטר בוקעת מכיפת זכוכית",
       "mnemonic_type": "phonetic",
-      "notes": "RET sounds like rat. Use different states/actions (e.g., glowing rat for gain-of-function, trapped rat for loss-of-function).",
-      "courses": ["example"]
+      "courses": ["אמבריולוגיה"]
     },
-    {
-      "concept": "Parathyroid gland / PTH",
-      "base_symbol": "parachute",
+    "trophoblast_sync": {
+      "concept": "Cytotrophoblast & Syncytiotrophoblast / Lacunae / Decidua",
+      "base_symbol": "Site bricklayers & Sync octopus with blood lakes and autumn leaves",
+      "hebrew": "אתר בנייה סייטו מול תמנון סינכרון באגמי דם ועלים נושרים",
+      "mnemonic_type": "phonetic_etymology",
+      "courses": ["אמבריולוגיה"]
+    },
+    "epf": {
+      "concept": "EPF (Early Pregnancy Factor)",
+      "base_symbol": "Elf blowing puff-whistle (24-48h)",
+      "hebrew": "אלף נושף פאף",
       "mnemonic_type": "phonetic",
-      "notes": "Para- = parachute.",
-      "courses": ["example"]
+      "courses": ["אמבריולוגיה"]
     },
-    {
-      "concept": "Platelets",
-      "base_symbol": "ceramic plates",
+    "bilaminar_disc": {
+      "concept": "Epiblast / Hypoblast / Amnion / Yolk Sac",
+      "base_symbol": "Epi in bathtub above yellow Hippo on yolk balloon",
+      "hebrew": "אפי באמבטיה מעל היפופוטם על חלמון",
+      "mnemonic_type": "phonetic_etymology",
+      "courses": ["אמבריולוגיה"]
+    },
+    "prechordal_plate": {
+      "concept": "Prechordal Plate (14d Head Organizer)",
+      "base_symbol": "Dinner plate with 14d compass head",
+      "hebrew": "צלחת מצפן 14d",
+      "mnemonic_type": "etymology",
+      "courses": ["אמבריולוגיה"]
+    },
+    "cilia": {
+      "concept": "Cilia",
+      "base_symbol": "Giant frozen eyelashes",
+      "hebrew": "ריסי סִילָה ענקיים וקפואים",
+      "mnemonic_type": "phonetic_etymology",
+      "courses": ["אמבריולוגיה"]
+    },
+    "ectopic_pregnancy": {
+      "concept": "Ectopic Pregnancy",
+      "base_symbol": "Out-of-place crying train stuck in trumpet tube",
+      "hebrew": "קטר אקטו-פיקניק תקוע בחצוצרה",
       "mnemonic_type": "phonetic",
-      "notes": "Platelets = plates (e.g., stacked plates for thrombocytosis, shattered plates for thrombocytopenia).",
-      "courses": ["example"]
+      "courses": ["אמבריולוגיה"]
     },
-    {
-      "concept": "Morula / Compaction / Hatching",
-      "base_symbol": "morula_berry",
+    "hydatidiform_mole": {
+      "concept": "Hydatidiform Mole",
+      "base_symbol": "Crazy mole inflating water balloons",
+      "hebrew": "חפרפרת מנפחת שלפוחיות מים",
+      "mnemonic_type": "phonetic_etymology",
+      "courses": ["אמבריולוגיה"]
+    },
+    "twinning": {
+      "concept": "Twinning (DC/DA, MC/DA, MC/MA)",
+      "base_symbol": "Twin peacocks in Chorion armchairs & Amnion bathtubs",
+      "hebrew": "טווסים תאומים בכורסאות כורי ואמבטיות אמניון",
       "mnemonic_type": "phonetic",
-      "notes": "Morula = mulberry berry cluster compacted in glass bubble (zona pellucida) and bursting out (hatching).",
-      "courses": ["embryology"]
+      "courses": ["אמבריולוגיה"]
     },
-    {
-      "concept": "Cytotrophoblast & Syncytiotrophoblast / Decidua",
-      "base_symbol": "trophoblast_vines",
-      "mnemonic_type": "visual_metaphor",
-      "notes": "Creeping purple-gold root vines tapping into red blood lacunae while shielding the inner embryo capsule.",
-      "courses": ["embryology"]
+    "chromosomal_abortions": {
+      "concept": "Early Spontaneous Abortions (>50% Chromosomal)",
+      "base_symbol": "Crumbling Chromo-zombie falling off red Abort cart",
+      "hebrew": "כרום-זומבי נופל מעגלת Abort",
+      "mnemonic_type": "phonetic",
+      "courses": ["אמבריולוגיה"]
     },
-    {
-      "concept": "Beta-hCG & Corpus Luteum / EPF",
-      "base_symbol": "hcg_beacon",
-      "mnemonic_type": "visual_metaphor",
-      "notes": "Brass lighthouse beacon beaming golden light onto yellow moon clock (Corpus Luteum), with silver whistle (EPF).",
-      "courses": ["embryology"]
+    "primitive_streak": {
+      "concept": "Primitive Streak",
+      "base_symbol": "Unpaved primitive dirt road under construction",
+      "hebrew": "כביש עפר פרימיטיבי בבנייה",
+      "mnemonic_type": "phonetic",
+      "courses": ["אמבריולוגיה"]
     },
-    {
-      "concept": "Bilaminar Disc (Epiblast & Hypoblast)",
-      "base_symbol": "bilaminar_bunk",
-      "mnemonic_type": "visual_metaphor",
-      "notes": "Two-tier bunk bed (blue top Epiblast + amniotic canopy, yellow bottom Hypoblast + yolk sac) suspended by braided connecting stalk.",
-      "courses": ["embryology"]
+    "ectoderm": {
+      "concept": "Ectoderm / Neural Tube / Neural Crest",
+      "base_symbol": "Outer Ecto armor, neon Neural Tube, wave Crest with surfer butterflies",
+      "hebrew": "שריון אקטו חיצוני, צינור עצבי ורכס גל",
+      "mnemonic_type": "etymology",
+      "courses": ["אמבריולוגיה"]
     },
-    {
-      "concept": "Prechordal Plate (Day 14 Head Organizer)",
-      "base_symbol": "prechordal_compass",
-      "mnemonic_type": "visual_metaphor",
-      "notes": "Brass ship compass with 14d engraving determining cranial-caudal axis and head organizer.",
-      "courses": ["embryology"]
+    "endoderm": {
+      "concept": "Embryonic Endoderm",
+      "base_symbol": "Miner with endoscope in yellow inner cave",
+      "hebrew": "כורה עם אנדוסקופ במערה פנימית",
+      "mnemonic_type": "phonetic_etymology",
+      "courses": ["אמבריולוגיה"]
     },
-    {
-      "concept": "Ectopic Pregnancy / Cilia Failure",
-      "base_symbol": "ectopic_cilia",
-      "mnemonic_type": "visual_metaphor",
-      "notes": "Clogged narrow side-tunnel lined with limp frozen broom bristles (cilia) blocking a lantern-train.",
-      "courses": ["embryology"]
-    },
-    {
-      "concept": "Hydatidiform Mole (Complete vs Partial)",
-      "base_symbol": "hydatidiform_mole",
-      "mnemonic_type": "visual_metaphor",
-      "notes": "Overflowing cluster of translucent white grape balloons under red-zone pressure gauge (sky-high beta-hCG) with empty vs normal egg jar.",
-      "courses": ["embryology"]
-    },
-    {
-      "concept": "Twins (DC/DA, MC/DA, MC/MA)",
-      "base_symbol": "twin_tracks",
-      "mnemonic_type": "visual_metaphor",
-      "notes": "Three parallel railway tracks with separate vs shared roofs and tents/tangled ropes.",
-      "courses": ["embryology"]
-    },
-    {
-      "concept": "Early Spontaneous Abortion / Chromosomal Abnormalities",
-      "base_symbol": "chromosomal_crack",
-      "mnemonic_type": "visual_metaphor",
-      "notes": "Broken X-chromosome-shaped crack in stone platform with >50% warning sign.",
-      "courses": ["embryology"]
-    },
-    {
-      "concept": "Contraception (IUD, Morning-After Pill, OCP, Male Shot)",
-      "base_symbol": "contraceptive_shield",
-      "mnemonic_type": "visual_metaphor",
-      "notes": "Copper T-shaped anchor and alarm bell blocking implantation on platform, red stop-gate blocking ovulation.",
-      "courses": ["embryology"]
-    },
-    {
-      "concept": "Gastrulation & Primitive Streak",
-      "base_symbol": "primitive_streak_zipper",
-      "mnemonic_type": "visual_metaphor",
-      "notes": "Golden zipper opening down blue epiblast sheet pouring red mesoderm and yellow endoderm ribbons; two sealed rivets for bilaminar membranes.",
-      "courses": ["embryology"]
-    },
-    {
-      "concept": "Teratoma (Primitive Streak Remnant)",
-      "base_symbol": "teratoma_teeth_bag",
-      "mnemonic_type": "visual_metaphor",
-      "notes": "Bulging velvet sack spilling teeth, hair, and cartilage from all 3 germ layers (never trophoblast).",
-      "courses": ["embryology"]
-    },
-    {
+    "notochord": {
       "concept": "Notochord / Nucleus Pulposus / Chordoma",
-      "base_symbol": "notochord_rod",
-      "mnemonic_type": "visual_metaphor",
-      "notes": "Sleek red structural rod inducing neural plate, persisting as jelly cushions between spine blocks; dark trapped lump = chordoma.",
-      "courses": ["embryology"]
+      "base_symbol": "Musical Note on red guitar Chord + jelly disc cushions",
+      "hebrew": "תו מוזיקלי על מיתר גיטרה אדום",
+      "mnemonic_type": "phonetic_etymology",
+      "courses": ["אמבריולוגיה"]
     },
-    {
-      "concept": "Neurulation & Neural Tube",
-      "base_symbol": "neural_tube",
-      "mnemonic_type": "visual_metaphor",
-      "notes": "Folded blue paper groove closing into hollow blue cylinder (CNS).",
-      "courses": ["embryology"]
+    "mesoderm": {
+      "concept": "Mesoderm (Paraxial/Somites, Intermediate, Lateral)",
+      "base_symbol": "Middle red body-cubes (Somites), kidney pipes, heart side-wings",
+      "hebrew": "שכבת אמצע עם קוביות גוף, צינור כליה וכנפי לב",
+      "mnemonic_type": "etymology",
+      "courses": ["אמבריולוגיה"]
     },
-    {
-      "concept": "Neural Crest (EMT & Derivatives)",
-      "base_symbol": "neural_crest_butterflies",
-      "mnemonic_type": "visual_metaphor",
-      "notes": "Glowing butterflies lifting off closing neural tube toward jawbone, adrenal hat, aorticopulmonary septum, and melanocyte skin spots.",
-      "courses": ["embryology"]
+    "kartagener": {
+      "concept": "Kartagener Syndrome & Left-Right Asymmetry",
+      "base_symbol": "Go-kart facing reversed mirror with frozen eyelashes",
+      "hebrew": "מכונית קארטינג מול מראה הפוכה עם ריסי סילה",
+      "mnemonic_type": "phonetic",
+      "courses": ["אמבריולוגיה"]
     },
-    {
-      "concept": "Somites (Dermatome, Myotome, Sclerotome)",
-      "base_symbol": "somite_blocks",
-      "mnemonic_type": "visual_metaphor",
-      "notes": "Paired red wooden blocks holding leather patch (dermatome), muscle spring (myotome, striated only), and bone chisel (sclerotome).",
-      "courses": ["embryology"]
+    "teratoma": {
+      "concept": "Teratoma",
+      "base_symbol": "Tooth-and-hair Teras monster bursting from dirt-road pothole",
+      "hebrew": "מפלצת שיניים ושיער מבור הכביש",
+      "mnemonic_type": "etymology",
+      "courses": ["אמבריולוגיה"]
     },
-    {
-      "concept": "Intermediate & Lateral Mesoderm",
-      "base_symbol": "mesoderm_trifecta",
-      "mnemonic_type": "visual_metaphor",
-      "notes": "Kidney-shaped copper pipes (urinary/genital) beside split red sheet enclosing three glass coelom chambers with heart pumps.",
-      "courses": ["embryology"]
+    "folding": {
+      "concept": "Embryonic Folding & Physiological Herniation",
+      "base_symbol": "C-folding acrobat with noodle-gut herniating into cord (6-10w)",
+      "hebrew": "מתעמל מתקפל ל-C עם בקע אטריות מעי",
+      "mnemonic_type": "literal_metaphor",
+      "courses": ["אמבריולוגיה"]
     },
-    {
-      "concept": "VACTERL & Sirenomelia",
-      "base_symbol": "sirenomelia_mermaid",
-      "mnemonic_type": "visual_metaphor",
-      "notes": "Sculpted mermaid tail with fused legs beside mismatched spine, heart, and kidney parts.",
-      "courses": ["embryology"]
-    },
-    {
-      "concept": "Longitudinal Folding (Head & Tail Folds)",
-      "base_symbol": "folding_origami",
-      "mnemonic_type": "visual_metaphor",
-      "notes": "C-shaped origami model tucking glowing heart into chest (foregut) and braided umbilical cord + allantois pouch underneath (hindgut).",
-      "courses": ["embryology"]
-    },
-    {
-      "concept": "Lateral Folding & Physiological Umbilical Herniation",
-      "base_symbol": "lateral_fold_hernia",
-      "mnemonic_type": "visual_metaphor",
-      "notes": "Side paper flaps closing belly wall with coiled midgut loop peeking into umbilical cord next to large liver (Weeks 6-10).",
-      "courses": ["embryology"]
-    },
-    {
-      "concept": "Left-Right Asymmetry & Kartagener Syndrome",
-      "base_symbol": "kartagener_mirror",
-      "mnemonic_type": "visual_metaphor",
-      "notes": "Gilded mirror reversing heart/organs (situs inversus) with cobwebbed brooms (immotile cilia) beside lungs.",
-      "courses": ["embryology"]
+    "sirenomelia_vacterl": {
+      "concept": "Sirenomelia & VACTERL",
+      "base_symbol": "Police car with broken siren & mermaid tail crashing into Vacuum Trailer (VAC-TERL)",
+      "hebrew": "ניידת סירנה שבורה מתנגשת בטריילר שואב אבק",
+      "mnemonic_type": "phonetic",
+      "courses": ["אמבריולוגיה"]
     }
-  ]
+  }
 }
