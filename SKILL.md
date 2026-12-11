@@ -66,15 +66,18 @@ Every mnemonic symbol — **including symptoms, axes, mechanism steps, and exam 
      3. Zero text/number hallucinations or typos inside the image (e.g., `13-38` instead of `12-32`).
      4. If anything is missing, misspelled, or framed with borders, run a surgical `image_gen` edit (`image_references`) before proceeding.
 4. **`HTML Pin Placement QA`:**
-   - Inspects the generated HTML + image overlay (`x, y` coordinates against the illustration) to guarantee two constraints simultaneously:
+   - Measures initial pin coordinates (`set_by: "ai"`) from the actual rendered image when writing `scene.json`, and checks them against the illustration to guarantee two constraints simultaneously:
      1. **No occlusion:** Pins never cover faces, key visual details, or Number-Shape props.
      2. **No drifting:** Pins never float far away in empty background margins; each pin sits snugly right beside its target character/prop.
+   - Assaf refines any small offset himself in the page's Pin Edit Mode, exports the pins JSON, and Claude runs `build.py merge-pins`. A pin with `set_by: "user"` is locked and never overwritten by a rebuild.
 
 ## Workspace Paths
 
 - Shared Git repository (primary synced lexicon & HTML pages): `/Users/assafgecht/Library/Mobile Documents/com~apple~CloudDocs/לימודי רפואה/אמבריולוגיה/generative-mind-palace/` (`https://github.com/assafg-byte/reichman-mind-palace.git`)
 - Local archive / personal scenes folder: `/Users/assafgecht/Library/Mobile Documents/com~apple~CloudDocs/לימודי רפואה/generative ai mind palace/`
 - Symbol lexicon: `mind_palace_symbols.json`
+- Builder (fixed HTML + NotebookLM text generator, 19 checks): `builder/build.py` with `builder/template.html`; contract described in `builder/scene_schema.md` (scene.json v0.3).
+- NotebookLM: ONE standing Mind Palace notebook for all lectures (never a new notebook per lecture). Notebook URL/ID: `<fill in once>`. Create it once only if it does not exist yet.
 - Generated scenes, audio files, and HTML pages: organize inside subfolders per course (e.g., Embryology subfolder).
 
 ## Workflow
@@ -83,7 +86,7 @@ Every mnemonic symbol — **including symptoms, axes, mechanism steps, and exam 
 
 ### Stage 1: Sync Git, Load State & Extract High-Yield Facts
 
-1. **Sync Shared Git Repo First:** Run `git pull` on `origin main` before reading `mind_palace_symbols.json` and `gold_examples.json`. Never invent or replace an existing locked Core symbol.
+1. **Load the Latest Lexicon First:** Load the latest `mind_palace_symbols.json` and `gold_examples.json` from `origin main` (run `git pull` if you have local repo access; otherwise read them from the public GitHub raw URL or ask Assaf to attach them). Never invent or replace an existing locked Core symbol.
 2. Read the user's lecture notes, recording transcripts, slides, and course glossary (e.g., `glossary_embryology_en.pdf`). If no transcript is found, recommend adding one.
 3. Distill into **6 to 12 high-yield exam facts** per scene strictly grounded in the lecture slides/transcripts/glossary (ZERO outside additions), organized clearly by **chronology/weeks** (or natural thematic zones; iconic Israeli landmarks may be used optionally as system/course backdrops when helpful, without forcing rigid inter-lecture routes), with exact day/week timelines, **Clinical Pearls**, and exam traps.
 4. Split topics with >12 anchors into Part A and Part B scenes with unmistakable visual zone separation.
@@ -130,18 +133,19 @@ In ONE reply, show:
 2. Run `Blind Visual Image QA` (full-bleed framing, missing props/symptoms, text/number typos) and apply surgical edits if needed.
 3. **Gate:** Show the final image and a short QA report (what passed, what was fixed). Wait for the user's approval before Step B.
 
-**Step B — One continuous run after the image is approved:**
-1. **NotebookLM Podcast Study Notebook (Preferred Audio Flow):** Create a dedicated Gemini Notebook (`notebooklm:create_notebook`, `NOTEBOOK_CATEGORY_EDU`) for the lecture and populate it via `notebooklm:batch_create_sources` with the complete pin-by-pin Mind Palace walkthrough (strictly faithful to the lecture materials, zero outside additions). Deliver the clickable NotebookLM link plus a ready-to-copy Hebrew Sketchy-style Audio Overview customization prompt (~10 minutes, warm, relaxed, pin-by-pin) that **keeps a brief educational intro framing the medical topic of the lecture** while **strictly forbidding any technical/meta explanation of what a Mind Palace is or how Number-Shape works**.
-2. **Single Unified HTML per Lecture + `HTML Pin Placement QA`:** Update/create one unified RTL Hebrew HTML file per lecture in the course subfolder with:
-   - `<audio controls>` + manual file-picker fallback (so the user can load the downloaded NotebookLM audio).
-   - Direct Drag & Drop for images + one-click **Save Standalone HTML (images + audio embedded as Base64)** button.
-   - Built-in collapsible **Number-Shape Legend** explaining the digit shapes used in the scene.
-   - Compact clickable numbered pins positioned snugly beside each character, with coordinates measured from the **actual rendered image** (not from the Scene Map) and verified by `HTML Pin Placement QA`, plus a **Hide/Show Pins** toggle and manual image-picker fallback.
-   - Decoder legend with week/zone badges, a single clean unified `קשר:` hook label (no meta-labels like phonetic/etymological), medical fact, and **Clinical Pearl**.
-   - **Active Recall (Quiz) mode** toggle.
-3. **Reference Sheets:** For any Tier-1 symbol that has no reference yet, crop or generate its reference image as described in the lexicon section.
-4. **Update Shared Lexicon & Push to Git (Mandatory Every Session):** Save newly approved **Core** recurring symbols (with any new reference images) into `mind_palace_symbols.json`, and any gold examples the user approved into `gold_examples.json`. Commit the HTML **together with its image file** so the page works when opened from the repo. Run `git pull`, then `git add`, `git commit`, and `git push` to `origin main`.
-5. **Final report:** NotebookLM link + audio prompt, HTML file path, pin QA result, new Core symbols and reference images added, and the commit id. End with one line: "Any character from this scene worth adding to gold_examples.json?" If any part of Step B failed, say which one and fix only that part.
+**Step B — Hand-off to the builder (one continuous run after the image is approved):**
+
+Gemini does the thinking; the fixed builder (`builder/build.py`) does the building. Gemini never hand-writes the HTML page.
+
+1. **Write `scene.json`:** Output the complete lecture `scene.json` (contract v0.3: continuous pin numbers 1..N across the whole lecture, each anchor's attributes with source and bridge, `not_encoded`, `lexicon_updates`, Number-Shapes) in ONE code block. Pin coordinates are measured from the actual rendered image (`set_by: "ai"`), per `HTML Pin Placement QA`.
+2. **Self-check before output:** In the same reply, list the PRE checks as a checklist and fix anything failing first: required fields, numbering 1..N with no gaps, max 5 attributes each with source and bridge, every fact and Clinical Pearl with its source, no directional arrows in Hebrew text, no meta labels (phonetic/etymological etc.) in the hook.
+3. **Reference Sheets:** For each new Tier-1 symbol: if it is clean and unobstructed in the approved scene, give its crop box (part, x, y, width, height in %) and Claude crops and compresses it; if it is layered with lecture-specific props, generate a neutral base-identity portrait now and Assaf sends it with the scene image.
+4. **NotebookLM (single standing notebook):** When `notebooklm` tools exist in your session, add this lecture's sources to the ONE standing Mind Palace notebook (Workspace Paths), never a new notebook. One text source per part, `displayName` exactly `<course> | שיעור <NN> | <part_id>`. On a rebuild, use `refresh_source_content` on the matching sources, add any new parts, and call `batch_delete_sources` only if the rebuilt lecture now has fewer parts. Put the notebook URL in `audio.notebooklm_url`. Without the tools, Assaf pastes the source text the builder produces.
+5. **Hand-off line:** Tell Assaf to send `scene.json` + the approved image(s) (+ any reference portraits) to Claude. Claude runs `build.py check`, `build`, `notebooklm` (source text + templated Hebrew audio prompt per lecture and per part), `lexicon --write`, and `publish` (diff summary, waits for Assaf's explicit `y` before `git push`), then reports the HTML path, the NotebookLM files and the commit id.
+6. **Pin nudges:** Assaf drags any off pin in the page's Pin Edit Mode, exports the pins JSON and sends it to Claude, who runs `merge-pins` and republishes.
+7. **Final report:** the NotebookLM notebook link + the Hebrew audio prompt, with one reminder line: "In the notebook, select only this lecture's source(s) before generating the Audio Overview." Then the new Core symbols and reference images, and (after Claude's publish) the commit id. End with one line: "Any character from this scene worth adding to gold_examples.json?" If any part failed, say which one and fix only that part.
+
+The HTML page features (audio + file picker, Drag & Drop, Save Standalone HTML with Base64, Number-Shape legend, pins with Hide/Show and Pin Edit Mode, week badges, single `קשר:` label, Clinical Pearl, Quiz mode) live in `builder/template.html` and are no longer specified here.
 
 ## Gotchas
 
@@ -160,3 +164,7 @@ In ONE reply, show:
 - Always check `mind_palace_symbols.json` before proposing a symbol for any recurring Core entity.
 - Never generate reference images before Stage 5B, never attach more than 3 per scene, and never let a reference override the scene's approved attributes.
 - Never take HTML pin coordinates from the Scene Map; measure them from the rendered image.
+- Never hand-write the HTML page; write `scene.json` and let `builder/build.py` build it.
+- Never open a new NotebookLM notebook per lecture; always add or refresh sources in the one standing notebook.
+- Public repo privacy: never commit lecture slides, PDFs or transcripts; only scene images, reference images, built HTML, `scene.json`, `mind_palace_symbols.json` and `gold_examples.json`.
+- Never `git push` without showing a diff summary and getting Assaf's explicit `y`.
