@@ -1,0 +1,101 @@
+{
+  "schema_version": "0.3",
+  "is_legacy": false,
+  "course": "אמבריולוגיה",
+  "lecture_num": 3,
+  "lecture_title": "התפתחות עוברית שבועות 2–4",
+  "lecture_subtitle": null,
+  "intro_note": null,
+  "parts": [
+    {
+      "id": "part_a",
+      "title": "חלק א: שבועות 1–2",
+      "scene": {
+        "name": "שם המקום",
+        "description": "תיאור קצר של המקום"
+      },
+      "image_file": "embryo_lec03_part_a.webp",
+      "audio_file": null,
+      "podcast_script": null,
+      "reference_images_used": [
+        "references/hcg.webp"
+      ],
+      "zones": [
+        {
+          "id": "w1",
+          "label": "שבוע 1"
+        }
+      ],
+      "number_shapes": [
+        {
+          "digit": "3",
+          "object": "אזיקים",
+          "meaning": "יום 3 להפריה",
+          "anchor_num": 1
+        }
+      ],
+      "anchors": [
+        {
+          "num": 1,
+          "zone": "w1",
+          "week_label": "שבוע 1 (יום 3)",
+          "concept": "Morula + Compaction",
+          "core_symbol_id": null,
+          "symbol": "מורה-פטל סגולה במכבש קומפקטי",
+          "attributes": [
+            {
+              "detail": "יום 3",
+              "encoded_as": "אזיקים בצורת 3",
+              "bridge": "צורת המספר 3",
+              "source": "שקף 6",
+              "kind": "attribute"
+            }
+          ],
+          "hook": "Morula מהשורש Morus (פטל), Compaction כמכבש קומפקטי",
+          "fact": "ביום 3 להפריה נוצרת המורולה (12–32 בלסטומרים).",
+          "fact_source": "שקף 6",
+          "pearl": {
+            "text": "ללא Compaction לא תיווצר מסת תאים פנימית.",
+            "source": "תמלול"
+          },
+          "pin": {
+            "x": 10,
+            "y": 20,
+            "set_by": "ai"
+          }
+        }
+      ],
+      "story": "סיפור הסצנה המלא, מחובר לפי סדר העובדות"
+    }
+  ],
+  "not_encoded": [
+    {
+      "concept": "Morula",
+      "detail": "פרט שלא קודד",
+      "source": "שקף 14"
+    }
+  ],
+  "lexicon_updates": {
+    "new_core_symbols": [
+      {
+        "id": "morula",
+        "concept": "Morula",
+        "tier": 1,
+        "reference_image": "references/morula.webp",
+        "base_symbol": "מורה-פטל"
+      }
+    ],
+    "rejected_symbols": [
+      {
+        "concept": "Morula",
+        "idea": "רעיון שנפסל",
+        "reason": "סיבת הפסילה"
+      }
+    ]
+  },
+  "audio": {
+    "notebooklm_url": null,
+    "audio_file": null,
+    "audio_prompt_he_override": null
+  }
+}

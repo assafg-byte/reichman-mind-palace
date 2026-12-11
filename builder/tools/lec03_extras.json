@@ -1,0 +1,26 @@
+{
+  "_comment": "Read by hand off the old lecture 3 page: header number examples, hooks, and matching ids already in mind_palace_symbols.json.",
+  "core_symbol_ids": {"1": "morula", "2": "blastocyst", "3": "trophoblast_sync", "4": "hcg", "5": "bilaminar_disc",
+    "6": "prechordal_plate", "7": "ectopic_pregnancy", "8": "hydatidiform_mole", "9": "twinning", "10": "chromosomal_abortions",
+    "12": "primitive_streak", "13": "ectoderm", "15": "endoderm", "16": "notochord", "17": "mesoderm", "18": "kartagener",
+    "19": "teratoma", "21": "folding", "22": "sirenomelia_vacterl", "23": "sirenomelia_vacterl"},
+  "number_shapes": {
+    "part_a": [
+      {"digit": "3", "object": "אזיקים", "meaning": "יום 3 להפריה", "anchor_num": 1},
+      {"digit": "4", "object": "סירת מפרש", "meaning": "ימים 4–6", "anchor_num": 2},
+      {"digit": "6", "object": "דובדבן", "meaning": "ימים 4–6", "anchor_num": 2},
+      {"digit": "2", "object": "שעון חול בצורת ברבור", "meaning": "24–48 שעות להופעת EPF", "anchor_num": 4},
+      {"digit": "1", "object": "מקל גריסיני", "meaning": "יום 14", "anchor_num": 6},
+      {"digit": "4", "object": "מפית מקופלת כסירה", "meaning": "יום 14", "anchor_num": 6}
+    ],
+    "part_b": [
+      {"digit": "4", "object": "סירת מפרש סגולה", "meaning": "הפס הקדמוני נעלם עד סוף שבוע 4", "anchor_num": 19},
+      {"digit": "2", "object": "ברבור", "meaning": "ימים 25–26, סגירת הנוירופור הקדמי", "anchor_num": 20},
+      {"digit": "5", "object": "קרס", "meaning": "ימים 25–26, סגירת הנוירופור הקדמי", "anchor_num": 20},
+      {"digit": "6", "object": "דובדבן", "meaning": "ימים 25–26, סגירת הנוירופור הקדמי", "anchor_num": 20},
+      {"digit": "4", "object": "סירת מפרש סגולה", "meaning": "סוף שבוע 4, סגירת הנוירופור האחורי", "anchor_num": 20},
+      {"digit": "6", "object": "דובדבן", "meaning": "שבועות 6–10, בקע טבורי פיזיולוגי", "anchor_num": 21},
+      {"digit": "10", "object": "מקל וחישוק", "meaning": "שבועות 6–10, בקע טבורי פיזיולוגי", "anchor_num": 21}
+    ]
+  }
+}
