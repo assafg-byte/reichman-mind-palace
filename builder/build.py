@@ -332,13 +332,19 @@ def check_pre(ctx, rep):
                 errs.append(f"new_core_symbols {c.get('id')}: tier חייב להיות 1, 2 או 3")
             if c.get("tier") == 1 and is_blank(c.get("reference_image")):
                 errs.append(f"new_core_symbols {c.get('id')}: tier 1 דורש reference_image")
-            if c.get("id") in lex_symbols:
+            own = lex_symbols.get(c.get("id")) or {}
+            already_written = (c.get("id") in lex_symbols
+                               and own.get("first_used") == f"{s.get('course')} הרצאה {s.get('lecture_num')}"
+                               and str(own.get("base_symbol", "")).strip().lower() == str(c.get("base_symbol", "")).strip().lower())
+            if already_written:
+                warns.append(f"new_core_symbols {c.get('id')}: כבר נכתב למילון מההרצאה הזו (lexicon --write)")
+            elif c.get("id") in lex_symbols:
                 errs.append(f"new_core_symbols {c.get('id')}: המזהה כבר קיים במילון")
             if c.get("id") in seen:
                 errs.append(f"new_core_symbols {c.get('id')}: מזהה כפול")
             seen.add(c.get("id"))
             hit = existing_bases.get(str(c.get("base_symbol", "")).strip().lower())
-            if hit:
+            if hit and hit != c.get("id"):
                 errs.append(f"התנגשות ויזואלית: {c.get('base_symbol')!r} כבר משמש את {hit}")
         rejected = lu.get("rejected_symbols") or []
         for i, r in enumerate(rejected, 1):
