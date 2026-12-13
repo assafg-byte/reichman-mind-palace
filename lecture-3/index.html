@@ -6,7 +6,7 @@
   <title>הרצאה 3: התפתחות עוברית: שבועות 1–4 | ארמון הזיכרון</title>
   <meta property="og:type" content="website" />
   <meta property="og:title" content="אמבריולוגיה הרצאה 3: שבועות 1-4" />
-  <meta property="og:description" content="סצנה אינטראקטיבית לשבועות 1-4: לוחצים על הדמויות כדי לגלות מה כל אחת מסמלת." />
+  <meta property="og:description" content="סצנה אינטראקטיבית לשבועות 1-4: לוחצים על הדמויות כדי לגלות מה כל אחת מסמלת, ובהקלטה מספרים את כל הסיפור מההתחלה." />
   <meta property="og:url" content="https://assafg-byte.github.io/reichman-mind-palace/lecture-3/" />
   <meta property="og:image" content="https://assafg-byte.github.io/reichman-mind-palace/lecture-3/preview.jpg" />
   <meta property="og:image:width" content="1200" />
@@ -104,6 +104,12 @@
       font-size: 0.8rem; color: var(--pearl-border); font-weight: 600; }
     html[dir="ltr"] .intro-note, html[dir="ltr"] .pearl { border-right: none; border-left: 3px solid var(--pearl-border); }
     html[dir="ltr"] .intro-note { border-left-color: var(--accent-2); }
+    body:not(.author) #exportBtn, body:not(.author) #editBtn, body:not(.author) .edit-only,
+    body:not(.author) .edit-help, body:not(.author) .file-label, body:not(.author) .nlm-link,
+    body:not(.author) #buildInfo, body:not(.author) audio:not([src]) { display: none !important; }
+    body:not(.author) .audio-row:not(:has(audio[src])) { display: none; }
+    html[lang="en"] body.quiz-mode .card:not(.revealed)::after { content: "Click to reveal the explanation and the clinical pearl"; }
+    .audio-label { font-weight: 600; color: var(--accent); margin-inline-end: 8px; }
     .lang-btn { position: fixed; left: 12px; top: 12px; z-index: 1000; display: flex; align-items: center; gap: 6px;
       background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 999px;
       padding: 5px 10px 5px 6px; font-size: 0.8rem; font-weight: 600; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,0.35); }
@@ -132,7 +138,7 @@
  "parts": [
   {
    "id": "weeks_1_2",
-   "title": "שבועות 1–2: מההפריה ועד סוף הדיסק הדו-שכבתי",
+   "title": "שבועות 1–2: מההפריה ועד סוף הדיסק הדו-שכבתי", "audio_file": "%D7%94%D7%A9%D7%91%D7%95%D7%A2%D7%99%D7%99%D7%9D_%D7%94%D7%A8%D7%90%D7%A9%D7%95%D7%A0%D7%99%D7%9D_%D7%A9%D7%9C_%D7%94%D7%A2%D7%95%D7%91%D7%A8_%D7%9E%D7%94%D7%A4%D7%A8%D7%99%D7%94_%D7%9C%D7%94%D7%A9%D7%A8%D7%A9%D7%94.m4a",
    "image_file": "weeks_1_2.jpg",
    "scene": {
     "name": "מפרץ ההשרשה והמערה הימית (שבועות 1–2)",
@@ -667,7 +673,7 @@
   },
   {
    "id": "weeks_3_4",
-   "title": "שבועות 3–4: מגסטרולציה ועד קיפול העובר והרניה פיזיולוגית",
+   "title": "שבועות 3–4: מגסטרולציה ועד קיפול העובר והרניה פיזיולוגית", "audio_file": "%D7%90%D7%99%D7%9A_%D7%93%D7%99%D7%A1%D7%A7_%D7%AA%D7%90%D7%99%D7%9D_%D7%A9%D7%98%D7%95%D7%97_%D7%94%D7%95%D7%A4%D7%9A_%D7%9C%D7%90%D7%93%D7%9D.m4a",
    "image_file": "weeks_3_4.jpg",
    "scene": {
     "name": "פארק האמבריולוגיה הדו-אזורי (שבועות 3–4)",
@@ -1545,6 +1551,9 @@
       }
     }
     applyLanguage();
+
+    // ---- view mode by default; authoring tools only with ?edit in the address
+    try { if (new URLSearchParams(location.search).has("edit")) document.body.classList.add("author"); } catch (e) { /* no query support */ }
     const PALETTE = ["#3b82f6", "#10b981", "#f97316", "#a855f7", "#ec4899", "#eab308", "#14b8a6", "#ef4444"];
     const DARK_TEXT = new Set(["#f97316", "#eab308"]);
     const STORE_KEY = "mp-pins:" + SCENE_HE.course + ":" + SCENE_HE.lecture_num;
@@ -1646,7 +1655,8 @@
         sec.innerHTML =
           '<div class="media-card">' +
             '<div class="audio-row">' +
-              '<audio controls id="audio-' + idx + '"' + (audioSrc ? ' src="' + esc(audioSrc) + '"' : "") + "></audio>" +
+              (audioSrc ? '<span class="audio-label">' + esc(T("האזנה לסיפור של החלק הזה", "Listen to the story of this part")) + "</span>" : "") +
+              '<audio controls preload="metadata" id="audio-' + idx + '"' + (audioSrc ? ' src="' + esc(audioSrc) + '"' : "") + "></audio>" +
               '<label class="file-label">' + T("טען שמע לחלק הזה", "Load audio for this part") + '<input type="file" accept="audio/*" data-audio="' + idx + '" /></label>' +
               '<label class="file-label">' + T("טען תמונה לחלק הזה", "Load image for this part") + '<input type="file" accept="image/*" data-image="' + idx + '" /></label>' +
               (nlm && /^https:\/\/notebooklm\.google\.com\//.test(nlm) ? '<a class="nlm-link" target="_blank" rel="noopener" href="' + esc(nlm) + '">' + T("פתח את המחברת ב-NotebookLM", "Open the notebook in NotebookLM") + '</a>' : "") +
