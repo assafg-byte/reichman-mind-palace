@@ -33,6 +33,7 @@
       border-radius: 8px; font-size: 0.95rem; color: #e2e8f0; margin-top: 10px; }
     .number-guide { background: rgba(56,189,248,0.08); border: 1px solid rgba(56,189,248,0.3); border-radius: 10px;
       padding: 10px 14px; margin-top: 12px; font-size: 0.9rem; }
+    .guide-bottom { max-width: 1200px; margin: -40px auto 40px; padding: 0 24px; }
     .number-guide summary { cursor: pointer; font-weight: 700; color: var(--accent); }
     .number-part { margin-top: 10px; font-weight: 700; color: #cbd5e1; font-size: 0.85rem; }
     .number-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; margin-top: 6px; }
@@ -1451,10 +1452,6 @@
       <div class="course-badge" id="courseBadge"></div>
       <h1 id="pageTitle"></h1>
       <div class="intro-note" id="introNote" hidden></div>
-      <details class="number-guide" id="numberGuide" hidden>
-        <summary>איך קוראים מספרים בתמונה? מקרא צורות המספרים בהרצאה הזו</summary>
-        <div id="numberGuideBody"></div>
-      </details>
     </div>
   </header>
 
@@ -1472,6 +1469,12 @@
   <div class="edit-help">גוררים סיכה למקום הנכון. כל סיכה שהזזת מסומנת במסגרת צהובה ונשמרת בדפדפן. בסוף לוחצים ייצוא סיכות ומעבירים את הקובץ לפקודה merge-pins.</div>
 
   <main id="parts"></main>
+  <div class="guide-bottom">
+    <details class="number-guide" id="numberGuide" hidden>
+        <summary>איך קוראים מספרים בתמונה? מקרא צורות המספרים בהרצאה הזו</summary>
+        <div id="numberGuideBody"></div>
+      </details>
+  </div>
   <footer id="buildInfo"></footer>
 
   <script>
