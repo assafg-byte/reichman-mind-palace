@@ -1449,6 +1449,8 @@
 
   <header>
     <div class="header-inner">
+      <a class="back-home" id="backHome" href="../" style="display:inline-block; background:var(--surface); color:var(--text); border:1px solid var(--border); border-radius:999px; padding:4px 12px; font-size:0.85rem; font-weight:700; text-decoration:none; margin-bottom:10px;">→ לכל ההרצאות</a>
+      <script>(function () { var en = false; try { en = localStorage.getItem("mp-lang") === "en"; } catch (e) {} if (location.hash === "#en") en = true; if (location.hash === "#he") en = false; if (en) document.getElementById("backHome").textContent = "← All lectures"; })();</script>
       <div class="course-badge" id="courseBadge"></div>
       <h1 id="pageTitle"></h1>
       <div class="intro-note" id="introNote" hidden></div>
