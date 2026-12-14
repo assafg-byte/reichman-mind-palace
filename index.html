@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>אמבריולוגיה: ארמון הזיכרון</title>
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="אמבריולוגיה: ארמון הזיכרון" />
+  <meta property="og:description" content="כל ההרצאות במקום אחד: סצנות אינטראקטיביות, סיכות שמגלות מה כל דמות מסמלת, והקלטה שמספרת את הסיפור של כל חלק." />
+  <meta property="og:url" content="https://assafg-byte.github.io/reichman-mind-palace/" />
+  <meta property="og:image" content="https://assafg-byte.github.io/reichman-mind-palace/preview.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="675" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root { --bg: #0f172a; --surface: #1e293b; --surface-2: #273449; --border: #334155;
+      --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8; --accent-2: #a855f7; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.6; }
+    header { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); border-bottom: 1px solid var(--border); padding: 20px 24px; }
+    .header-inner, main { max-width: 1100px; margin: 0 auto; }
+    main { padding: 24px; }
+    .title-line { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+    .course-badge { display: inline-block; background: rgba(56,189,248,0.15); color: var(--accent);
+      border: 1px solid rgba(56,189,248,0.35); padding: 4px 12px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; }
+    .lang-btn { display: inline-flex; align-items: center; gap: 8px; background: var(--surface); color: var(--text);
+      border: 1px solid var(--accent); border-radius: 8px; padding: 4px 12px; font-size: 0.85rem; font-weight: 600; cursor: pointer; }
+    .lang-btn svg { width: 24px; height: 16px; border-radius: 3px; display: block; flex: none; }
+    h1 { margin: 0 0 4px 0; font-size: 1.75rem; }
+    .subtitle { color: var(--muted); margin: 0; }
+    .poster { display: block; width: 100%; max-width: 480px; margin: 0 auto 28px; border-radius: 14px; border: 1px solid var(--border); }
+    .lectures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    @media (max-width: 700px) { .lectures { grid-template-columns: 1fr; } }
+    .lecture { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; overflow: hidden; color: inherit; text-decoration: none; transition: border-color .15s, transform .15s; }
+    .lecture:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .lecture img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+    .lecture-body { padding: 14px 16px 16px; }
+    .lecture-num { color: var(--accent); font-weight: 700; font-size: 0.85rem; }
+    .lecture h2 { margin: 2px 0 8px; font-size: 1.2rem; }
+    .lecture ul { margin: 0 0 10px; padding-inline-start: 18px; color: #cbd5e1; font-size: 0.9rem; }
+    .lecture-meta { color: var(--muted); font-size: 0.8rem; }
+    html[lang="he"] .lang-en, html[lang="en"] .lang-he { display: none !important; }
+    footer { max-width: 1100px; margin: 0 auto 30px; padding: 0 24px; color: var(--muted); font-size: 0.8rem; }
+    /* character icons at the page edges (same look as the admin page): lion right, blastocyst left */
+    .edge-mascot { position: fixed; bottom: 18px; z-index: 15; pointer-events: none; width: 126px; height: 126px;
+      display: flex; align-items: flex-end; justify-content: center; transition: opacity 0.3s ease, transform 0.3s ease;
+      filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.26)); }
+    .edge-mascot.left { left: 14px; }
+    .edge-mascot.right { right: 14px; }
+    .edge-mascot img { max-width: 100%; max-height: 100%; object-fit: contain; animation: gentleFloat 5s ease-in-out infinite; }
+    .edge-mascot.left img { animation-delay: 1.2s; }
+    @keyframes gentleFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
+    @media (max-width: 1240px) { .edge-mascot { width: 88px; height: 88px; opacity: 0.72; } }
+    @media (max-width: 820px) { .edge-mascot { display: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="title-line">
+        <div class="course-badge"><span class="lang-he">אמבריולוגיה</span><span class="lang-en">Embryology</span></div>
+        <button class="lang-btn" id="langBtn" type="button"></button>
+      </div>
+      <h1><span class="lang-he">ארמון הזיכרון באמבריולוגיה</span><span class="lang-en">The embryology mind palace</span></h1>
+      <p class="subtitle"><span class="lang-he">בוחרים הרצאה, לוחצים על הסיכות בתמונה, ומאזינים לסיפור של כל חלק.</span><span class="lang-en">Pick a lecture, click the pins in the picture, and listen to the story of each part.</span></p>
+    </div>
+  </header>
+  <main>
+    <img class="poster" src="preview.jpg" alt="אמבריולוגיה" />
+    <div class="lectures">
+      <a class="lecture lang-he" href="lecture-1/">
+        <img src="lecture-1/thumb.jpg" alt="הרצאה 1: פוליקולוגנזה וספרמטוגנזה" loading="lazy" />
+        <div class="lecture-body">
+          <div class="lecture-num">הרצאה 1</div>
+          <h2>פוליקולוגנזה וספרמטוגנזה</h2>
+          <ul><li>חלק א': מסע הביצית, מרחם הסבתא ועד הביוץ</li><li>חלק ב': מפעל צינורות הזרע (ספרמטוגנזה)</li></ul>
+          <div class="lecture-meta">2 חלקים · 24 סיכות · 2 הקלטות</div>
+        </div>
+      </a>
+      <a class="lecture lang-en" href="lecture-1/#en">
+        <img src="lecture-1/thumb.jpg" alt="Lecture 1: Folliculogenesis and spermatogenesis" loading="lazy" />
+        <div class="lecture-body">
+          <div class="lecture-num">Lecture 1</div>
+          <h2>Folliculogenesis and spermatogenesis</h2>
+          <ul><li>Part A: The egg's journey, from grandma's womb to ovulation</li><li>Part B: The sperm tubule factory (spermatogenesis)</li></ul>
+          <div class="lecture-meta">2 parts · 24 pins · 2 recordings</div>
+        </div>
+      </a>
+      <a class="lecture lang-he" href="lecture-2/">
+        <img src="lecture-2/thumb.jpg" alt="הרצאה 2: המחזור החודשי, ביוץ והפריה" loading="lazy" />
+        <div class="lecture-body">
+          <div class="lecture-num">הרצאה 2</div>
+          <h2>המחזור החודשי, ביוץ והפריה</h2>
+          <ul><li>חלק א': המחזור החודשי והביוץ</li><li>חלק ב': הפריה והתפתחות מוקדמת עד בלסטוציסט</li></ul>
+          <div class="lecture-meta">2 חלקים · 12 סיכות · 2 הקלטות</div>
+        </div>
+      </a>
+      <a class="lecture lang-en" href="lecture-2/#en">
+        <img src="lecture-2/thumb.jpg" alt="Lecture 2: The menstrual cycle, ovulation and fertilization" loading="lazy" />
+        <div class="lecture-body">
+          <div class="lecture-num">Lecture 2</div>
+          <h2>The menstrual cycle, ovulation and fertilization</h2>
+          <ul><li>Part A: The menstrual cycle and ovulation</li><li>Part B: Fertilization and early development up to the blastocyst</li></ul>
+          <div class="lecture-meta">2 parts · 12 pins · 2 recordings</div>
+        </div>
+      </a>
+      <a class="lecture lang-he" href="lecture-3/">
+        <img src="lecture-3/thumb.jpg" alt="הרצאה 3: התפתחות עוברית: שבועות 1–4" loading="lazy" />
+        <div class="lecture-body">
+          <div class="lecture-num">הרצאה 3</div>
+          <h2>התפתחות עוברית: שבועות 1–4</h2>
+          <ul><li>שבועות 1–2: מההפריה ועד סוף הדיסק הדו-שכבתי</li><li>שבועות 3–4: מגסטרולציה ועד קיפול העובר והרניה פיזיולוגית</li></ul>
+          <div class="lecture-meta">2 חלקים · 24 סיכות · 2 הקלטות</div>
+        </div>
+      </a>
+      <a class="lecture lang-en" href="lecture-3/#en">
+        <img src="lecture-3/thumb.jpg" alt="Lecture 3: Embryonic development: weeks 1–4" loading="lazy" />
+        <div class="lecture-body">
+          <div class="lecture-num">Lecture 3</div>
+          <h2>Embryonic development: weeks 1–4</h2>
+          <ul><li>Weeks 1–2: From fertilization to the end of the bilaminar disc</li><li>Weeks 3–4: From gastrulation to embryo folding and physiological herniation</li></ul>
+          <div class="lecture-meta">2 parts · 24 pins · 2 recordings</div>
+        </div>
+      </a>
+    </div>
+  </main>
+  <footer><span class="lang-he">אוניברסיטת רייכמן · לימודי רפואה</span><span class="lang-en">Reichman University · Medical school</span></footer>
+  <div class="edge-mascot right" aria-hidden="true"><img src="assets/mascots/lion.png" alt="" /></div>
+  <div class="edge-mascot left" aria-hidden="true"><img src="assets/mascots/blastocyst.png" alt="" /></div>
+  <script>
+  (function () {
+    const FLAG_US = '<svg viewBox="0 0 19 10" aria-hidden="true"><rect width="19" height="10" fill="#b22234"/><g fill="#fff"><rect y="0.77" width="19" height="0.77"/><rect y="2.31" width="19" height="0.77"/><rect y="3.85" width="19" height="0.77"/><rect y="5.38" width="19" height="0.77"/><rect y="6.92" width="19" height="0.77"/><rect y="8.46" width="19" height="0.77"/></g><rect width="7.6" height="5.38" fill="#3c3b6e"/><g fill="#fff"><circle cx="1.3" cy="1.1" r="0.35"/><circle cx="3.1" cy="1.1" r="0.35"/><circle cx="4.9" cy="1.1" r="0.35"/><circle cx="6.7" cy="1.1" r="0.35"/><circle cx="2.2" cy="2.2" r="0.35"/><circle cx="4" cy="2.2" r="0.35"/><circle cx="5.8" cy="2.2" r="0.35"/><circle cx="1.3" cy="3.3" r="0.35"/><circle cx="3.1" cy="3.3" r="0.35"/><circle cx="4.9" cy="3.3" r="0.35"/><circle cx="6.7" cy="3.3" r="0.35"/><circle cx="2.2" cy="4.4" r="0.35"/><circle cx="4" cy="4.4" r="0.35"/><circle cx="5.8" cy="4.4" r="0.35"/></g></svg>';
+    const FLAG_IL = '<svg viewBox="0 0 22 16" aria-hidden="true"><rect width="22" height="16" fill="#fff"/><rect y="1.6" width="22" height="2.4" fill="#0038b8"/><rect y="12" width="22" height="2.4" fill="#0038b8"/><g fill="none" stroke="#0038b8" stroke-width="0.7"><polygon points="11,4.6 13.9,9.6 8.1,9.6"/><polygon points="11,11.4 8.1,6.4 13.9,6.4"/></g></svg>';
+    let LANG = "he";
+    try { if (localStorage.getItem("mp-lang") === "en") LANG = "en"; } catch (e) { /* storage blocked */ }
+    if (location.hash === "#en") LANG = "en";
+    if (location.hash === "#he") LANG = "he";
+    const btn = document.getElementById("langBtn");
+    function apply() {
+      document.documentElement.lang = LANG;
+      document.documentElement.dir = LANG === "en" ? "ltr" : "rtl";
+      document.title = LANG === "en" ? "Embryology: the mind palace" : "אמבריולוגיה: ארמון הזיכרון";
+      btn.innerHTML = LANG === "en" ? FLAG_IL + "<span>עברית</span>" : FLAG_US + "<span>English</span>";
+    }
+    btn.addEventListener("click", () => {
+      LANG = LANG === "en" ? "he" : "en";
+      try { localStorage.setItem("mp-lang", LANG); } catch (e) { /* storage blocked */ }
+      location.hash = "#" + LANG;
+      apply();
+    });
+    apply();
+  })();
+  </script>
+</body>
+</html>
